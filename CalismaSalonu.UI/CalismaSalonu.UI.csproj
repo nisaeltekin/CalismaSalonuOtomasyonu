@@ -2,7 +2,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CalismaSalonu.Entities\CalismaSalonu.Entities.csproj" />
-    <ProjectReference Include="..\CalismaSalonu.Business\CalismaSalonu.Business.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
