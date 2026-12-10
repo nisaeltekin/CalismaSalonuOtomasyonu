@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CalismaSalonu.Business/CalismaSalonu.Business.csproj" />
+  <Project Path="CalismaSalonu.DataAccess/CalismaSalonu.DataAccess.csproj" />
+  <Project Path="CalismaSalonu.Entities/CalismaSalonu.Entities.csproj" />
+  <Project Path="CalismaSalonu.UI/CalismaSalonu.UI.csproj" />
+</Solution>
