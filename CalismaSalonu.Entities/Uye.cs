@@ -28,10 +28,14 @@ public class Uye : Kisi
 
     public override string RolAciklamasi => "Üye";
 
-    /// <summary>Verilen anda geçerli olan aboneliği döndürür, yoksa null.</summary>
+    /// <summary>
+    /// Verilen anda geçerli olan aboneliği döndürür, yoksa null.
+    /// Süreli paket (günlük/aylık) varsa önce o seçilir, böylece üye boşuna ücret ödemez.
+    /// </summary>
     public UyeAbonelik? GecerliAbonelik(DateTime an) =>
         Abonelikler
             .Where(a => a.GecerliMi(an))
-            .OrderByDescending(a => a.BitisTarihi ?? DateTime.MaxValue)
+            .OrderBy(a => a.BitisTarihi is null)     // önce süreli paketler
+            .ThenByDescending(a => a.BitisTarihi)
             .FirstOrDefault();
 }
