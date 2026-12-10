@@ -15,7 +15,12 @@ public class Salon : BaseEntity
     public SalonTuru Tur { get; set; } = SalonTuru.Sessiz;
     public string? Aciklama { get; set; }
 
+    /// <summary>Kat planının çizim alanı boyutu (plan birimi).</summary>
+    public int PlanGenislik { get; set; } = 600;
+    public int PlanYukseklik { get; set; } = 400;
+
     public ICollection<Masa> Masalar { get; set; } = new List<Masa>();
+    public ICollection<PlanOgesi> PlanOgeleri { get; set; } = new List<PlanOgesi>();
 
     public int MasaSayisi => Masalar.Count(m => m.Aktif);
 

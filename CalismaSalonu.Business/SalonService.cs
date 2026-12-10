@@ -6,6 +6,11 @@ namespace CalismaSalonu.Business;
 public class SalonService : BaseService<Salon>
 {
     private readonly MasaRepository _masaRepo = new();
+    private readonly GenericRepository<PlanOgesi> _planRepo = new();
+
+    /// <summary>Salon planında çizilecek duvar, pencere, kapı, oda ve yazılar.</summary>
+    public List<PlanOgesi> PlanOgeleri(int salonId) =>
+        _planRepo.Bul(p => p.SalonId == salonId && p.Aktif);
 
     public SalonService() : base(new GenericRepository<Salon>()) { }
 

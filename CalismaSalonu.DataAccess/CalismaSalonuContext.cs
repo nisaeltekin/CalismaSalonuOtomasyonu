@@ -15,6 +15,7 @@ public class CalismaSalonuContext : DbContext
     public DbSet<Uye> Uyeler => Set<Uye>();
     public DbSet<Salon> Salonlar => Set<Salon>();
     public DbSet<Masa> Masalar => Set<Masa>();
+    public DbSet<PlanOgesi> PlanOgeleri => Set<PlanOgesi>();
     public DbSet<AbonelikPaketi> AbonelikPaketleri => Set<AbonelikPaketi>();
     public DbSet<UyeAbonelik> UyeAbonelikleri => Set<UyeAbonelik>();
     public DbSet<Oturum> Oturumlar => Set<Oturum>();
@@ -35,7 +36,6 @@ public class CalismaSalonuContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
-        // ---------- Tablolar ve kısıtlar ----------
         mb.Entity<Personel>(e =>
         {
             e.ToTable("Personeller");
@@ -67,7 +67,14 @@ public class CalismaSalonuContext : DbContext
         {
             e.ToTable("Masalar");
             e.Property(m => m.MasaNo).HasMaxLength(10);
+            e.Property(m => m.Grup).HasMaxLength(50);
             e.HasIndex(m => new { m.SalonId, m.MasaNo }).IsUnique(); // aynı salonda aynı numara olamaz
+        });
+
+        mb.Entity<PlanOgesi>(e =>
+        {
+            e.ToTable("PlanOgeleri");
+            e.Property(p => p.Metin).HasMaxLength(100);
         });
 
         // Kalıtım: tüm paket türleri tek tabloda, "PaketTuru" sütunuyla ayrılır (TPH)
@@ -116,31 +123,10 @@ public class CalismaSalonuContext : DbContext
             OlusturmaTarihi = SeedTarihi
         });
 
-        mb.Entity<Salon>().HasData(
-            new Salon
-            {
-                Id = 1,
-                Ad = "Sessiz Salon",
-                Tur = SalonTuru.Sessiz,
-                Aciklama = "Konuşmanın yasak olduğu bireysel çalışma salonu",
-                OlusturmaTarihi = SeedTarihi
-            },
-            new Salon
-            {
-                Id = 2,
-                Ad = "Grup Çalışma Salonu",
-                Tur = SalonTuru.GrupCalisma,
-                Aciklama = "Grup halinde çalışmaya uygun salon",
-                OlusturmaTarihi = SeedTarihi
-            });
-
-        // Sessiz Salon: 4 satır x 5 sütun = 20 masa (A-01..A-20)
-        // Grup Salonu: 3 satır x 4 sütun = 12 masa (B-01..B-12)
-        var masalar = new List<Masa>();
-        int id = 1;
-        MasaUret(masalar, ref id, salonId: 1, harf: "A", satirSayisi: 4, sutunSayisi: 5);
-        MasaUret(masalar, ref id, salonId: 2, harf: "B", satirSayisi: 3, sutunSayisi: 4);
-        mb.Entity<Masa>().HasData(masalar);
+        // İki salonun kat planı (250 masa + duvar, pencere, kapı, oda)
+        mb.Entity<Salon>().HasData(SalonPlanVerisi.Salonlar());
+        mb.Entity<Masa>().HasData(SalonPlanVerisi.Masalar());
+        mb.Entity<PlanOgesi>().HasData(SalonPlanVerisi.PlanOgeleri());
 
         mb.Entity<SaatlikPaket>().HasData(
             new SaatlikPaket
@@ -156,27 +142,5 @@ public class CalismaSalonuContext : DbContext
             new SureliPaket { Id = 2, Ad = "Günlük Paket", Fiyat = 150, GunSayisi = 1, OlusturmaTarihi = SeedTarihi },
             new SureliPaket { Id = 3, Ad = "Haftalık Paket", Fiyat = 750, GunSayisi = 7, OlusturmaTarihi = SeedTarihi },
             new SureliPaket { Id = 4, Ad = "Aylık Paket", Fiyat = 2500, GunSayisi = 30, OlusturmaTarihi = SeedTarihi });
-    }
-
-    private static void MasaUret(List<Masa> liste, ref int id, int salonId, string harf, int satirSayisi, int sutunSayisi)
-    {
-        int sira = 1;
-        for (int satir = 0; satir < satirSayisi; satir++)
-        {
-            for (int sutun = 0; sutun < sutunSayisi; sutun++)
-            {
-                liste.Add(new Masa
-                {
-                    Id = id++,
-                    MasaNo = $"{harf}-{sira++:00}",
-                    SalonId = salonId,
-                    Satir = satir,
-                    Sutun = sutun,
-                    PrizVar = sutun != sutunSayisi / 2,   // ortadaki sütunda priz yok
-                    CamKenari = sutun == 0,               // ilk sütun cam kenarı
-                    OlusturmaTarihi = SeedTarihi
-                });
-            }
-        }
     }
 }

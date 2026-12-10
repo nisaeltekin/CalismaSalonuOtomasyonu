@@ -15,7 +15,7 @@ public class MasaRepository : GenericRepository<Masa>
             .Where(m => m.SalonId == salonId && m.Aktif)
             .Include(m => m.Salon)
             .Include(m => m.Oturumlar.Where(o => o.CikisZamani == null)).ThenInclude(o => o.Uye)
-            .OrderBy(m => m.Satir).ThenBy(m => m.Sutun)
+            .OrderBy(m => m.Id)
             .ToList();
     }
 

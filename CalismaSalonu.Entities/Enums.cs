@@ -27,3 +27,15 @@ public enum OdemeYontemi
     KrediKarti = 2,
     Havale = 3
 }
+
+
+/// <summary>Salon planında masalar dışındaki çizim öğeleri.</summary>
+public enum PlanOgesiTuru
+{
+    Zemin = 1,
+    Duvar = 2,
+    Pencere = 3,
+    Kapi = 4,
+    Oda = 5,
+    Etiket = 6
+}

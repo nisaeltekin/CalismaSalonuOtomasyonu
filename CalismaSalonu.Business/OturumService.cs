@@ -16,6 +16,13 @@ public class OturumService
 
     public List<Oturum> AktifOturumlar() => _oturumRepo.GetirAktifOturumlar();
 
+    public Oturum Getir(int oturumId) =>
+        _oturumRepo.GetirDetayli(oturumId) ?? throw new IsKuraliException("Oturum bulunamadı.");
+
+    /// <summary>Çıkış yapılmadan önce ekranda gösterilecek tahmini ücret (polimorfik hesap).</summary>
+    public decimal TahminiUcret(Oturum oturum) =>
+        oturum.UyeAbonelik?.Paket.OturumUcretiHesapla(DateTime.Now - oturum.GirisZamani) ?? 0m;
+
     public List<Oturum> TarihAraliginda(DateTime baslangic, DateTime bitis) =>
         _oturumRepo.GetirTarihAraliginda(baslangic, bitis);
 

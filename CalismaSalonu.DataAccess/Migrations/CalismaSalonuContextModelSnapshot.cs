@@ -74,8 +74,16 @@ namespace CalismaSalonu.DataAccess.Migrations
                     b.Property<bool>("Aktif")
                         .HasColumnType("bit");
 
+                    b.Property<int>("Boyut")
+                        .HasColumnType("int");
+
                     b.Property<bool>("CamKenari")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Grup")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("MasaNo")
                         .IsRequired()
@@ -91,10 +99,13 @@ namespace CalismaSalonu.DataAccess.Migrations
                     b.Property<int>("SalonId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Satir")
+                    b.Property<int>("SandalyeYonu")
                         .HasColumnType("int");
 
-                    b.Property<int>("Sutun")
+                    b.Property<int>("X")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Y")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -109,385 +120,3751 @@ namespace CalismaSalonu.DataAccess.Migrations
                         {
                             Id = 1,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "A-01",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "1",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 0,
-                            Sutun = 0
+                            SandalyeYonu = 180,
+                            X = 91,
+                            Y = 57
                         },
                         new
                         {
                             Id = 2,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-02",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "2",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 0,
-                            Sutun = 1
+                            SandalyeYonu = 180,
+                            X = 107,
+                            Y = 57
                         },
                         new
                         {
                             Id = 3,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-03",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "3",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
+                            PrizVar = true,
                             SalonId = 1,
-                            Satir = 0,
-                            Sutun = 2
+                            SandalyeYonu = 180,
+                            X = 123,
+                            Y = 57
                         },
                         new
                         {
                             Id = 4,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-04",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "4",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 0,
-                            Sutun = 3
+                            SandalyeYonu = 180,
+                            X = 139,
+                            Y = 57
                         },
                         new
                         {
                             Id = 5,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-05",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "5",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 0,
-                            Sutun = 4
+                            SandalyeYonu = 180,
+                            X = 155,
+                            Y = 57
                         },
                         new
                         {
                             Id = 6,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "A-06",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "6",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 1,
-                            Sutun = 0
+                            SandalyeYonu = 180,
+                            X = 171,
+                            Y = 57
                         },
                         new
                         {
                             Id = 7,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-07",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "7",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 1,
-                            Sutun = 1
+                            SandalyeYonu = 180,
+                            X = 187,
+                            Y = 57
                         },
                         new
                         {
                             Id = 8,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-08",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "8",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
+                            PrizVar = true,
                             SalonId = 1,
-                            Satir = 1,
-                            Sutun = 2
+                            SandalyeYonu = 180,
+                            X = 203,
+                            Y = 57
                         },
                         new
                         {
                             Id = 9,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-09",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "9",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 1,
-                            Sutun = 3
+                            SandalyeYonu = 180,
+                            X = 219,
+                            Y = 57
                         },
                         new
                         {
                             Id = 10,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-10",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "10",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 1,
-                            Sutun = 4
+                            SandalyeYonu = 180,
+                            X = 235,
+                            Y = 57
                         },
                         new
                         {
                             Id = 11,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "A-11",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "11",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 2,
-                            Sutun = 0
+                            SandalyeYonu = 180,
+                            X = 251,
+                            Y = 57
                         },
                         new
                         {
                             Id = 12,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-12",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "12",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 2,
-                            Sutun = 1
+                            SandalyeYonu = 180,
+                            X = 267,
+                            Y = 57
                         },
                         new
                         {
                             Id = 13,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-13",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "13",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
+                            PrizVar = true,
                             SalonId = 1,
-                            Satir = 2,
-                            Sutun = 2
+                            SandalyeYonu = 180,
+                            X = 283,
+                            Y = 57
                         },
                         new
                         {
                             Id = 14,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-14",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "14",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 2,
-                            Sutun = 3
+                            SandalyeYonu = 180,
+                            X = 299,
+                            Y = 57
                         },
                         new
                         {
                             Id = 15,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-15",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "15",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 2,
-                            Sutun = 4
+                            SandalyeYonu = 180,
+                            X = 315,
+                            Y = 57
                         },
                         new
                         {
                             Id = 16,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "A-16",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "16",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 3,
-                            Sutun = 0
+                            SandalyeYonu = 180,
+                            X = 331,
+                            Y = 57
                         },
                         new
                         {
                             Id = 17,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-17",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "17",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 3,
-                            Sutun = 1
+                            SandalyeYonu = 180,
+                            X = 347,
+                            Y = 57
                         },
                         new
                         {
                             Id = 18,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-18",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "18",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
+                            PrizVar = true,
                             SalonId = 1,
-                            Satir = 3,
-                            Sutun = 2
+                            SandalyeYonu = 180,
+                            X = 363,
+                            Y = 57
                         },
                         new
                         {
                             Id = 19,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-19",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "19",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 3,
-                            Sutun = 3
+                            SandalyeYonu = 180,
+                            X = 379,
+                            Y = 57
                         },
                         new
                         {
                             Id = 20,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "A-20",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "20",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 1,
-                            Satir = 3,
-                            Sutun = 4
+                            SandalyeYonu = 180,
+                            X = 395,
+                            Y = 57
                         },
                         new
                         {
                             Id = 21,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "B-01",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "21",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 0,
-                            Sutun = 0
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 411,
+                            Y = 57
                         },
                         new
                         {
                             Id = 22,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-02",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "22",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 0,
-                            Sutun = 1
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 427,
+                            Y = 57
                         },
                         new
                         {
                             Id = 23,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-03",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "23",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
-                            SalonId = 2,
-                            Satir = 0,
-                            Sutun = 2
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 443,
+                            Y = 57
                         },
                         new
                         {
                             Id = 24,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-04",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "24",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 0,
-                            Sutun = 3
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 459,
+                            Y = 57
                         },
                         new
                         {
                             Id = 25,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "B-05",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "25",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 1,
-                            Sutun = 0
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 475,
+                            Y = 57
                         },
                         new
                         {
                             Id = 26,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-06",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "26",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 1,
-                            Sutun = 1
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 491,
+                            Y = 57
                         },
                         new
                         {
                             Id = 27,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-07",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "27",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
-                            SalonId = 2,
-                            Satir = 1,
-                            Sutun = 2
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 507,
+                            Y = 57
                         },
                         new
                         {
                             Id = 28,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-08",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "28",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 1,
-                            Sutun = 3
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 523,
+                            Y = 57
                         },
                         new
                         {
                             Id = 29,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = true,
-                            MasaNo = "B-09",
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "29",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 2,
-                            Sutun = 0
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 539,
+                            Y = 57
                         },
                         new
                         {
                             Id = 30,
                             Aktif = true,
-                            CamKenari = false,
-                            MasaNo = "B-10",
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Üst pencere sırası",
+                            MasaNo = "30",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
-                            SalonId = 2,
-                            Satir = 2,
-                            Sutun = 1
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 555,
+                            Y = 57
                         },
                         new
                         {
                             Id = 31,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = false,
-                            MasaNo = "B-11",
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "31",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PrizVar = false,
-                            SalonId = 2,
-                            Satir = 2,
-                            Sutun = 2
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 57
                         },
                         new
                         {
                             Id = 32,
                             Aktif = true,
+                            Boyut = 14,
                             CamKenari = false,
-                            MasaNo = "B-12",
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "32",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 73
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "33",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 89
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "34",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 105
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "35",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 121
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "36",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 137
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "37",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "38",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 169
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "39",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "40",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 201
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "41",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 217
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "42",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 233
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "43",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 249
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "44",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "45",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "46",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 297
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "47",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 313
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "48",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 329
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "49",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 345
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Sağ duvar sırası",
+                            MasaNo = "50",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 595,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "51",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 91,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "52",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 107,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "53",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 123,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "54",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 139,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "55",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 155,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "56",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 171,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "57",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 187,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "58",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 203,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "59",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 219,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "60",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 235,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "61",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 251,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "62",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 267,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "63",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 283,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "64",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 299,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "65",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 315,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "66",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 331,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "67",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 347,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "68",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 363,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "69",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 379,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 70,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "70",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 395,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 71,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "71",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 411,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "72",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 427,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 73,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "73",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 443,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "74",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 459,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 75,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "75",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 475,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "76",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 491,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 77,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "77",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 507,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 78,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "78",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 523,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 79,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "79",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 539,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 80,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = true,
+                            Grup = "Alt pencere sırası",
+                            MasaNo = "80",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 555,
+                            Y = 361
+                        },
+                        new
+                        {
+                            Id = 81,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "81",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 107,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "82",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 123,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "83",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 139,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "84",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 155,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "85",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 171,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "86",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 187,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "87",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 203,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 88,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "88",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 219,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 89,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "89",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 235,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "90",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 251,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 91,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "91",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 267,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "92",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 283,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 93,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "93",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 299,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 94,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "94",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 315,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 95,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "95",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 331,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "96",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 347,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 97,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "97",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 363,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 98,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "98",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 379,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 99,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "99",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 395,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "100",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 411,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Çıkış sırası",
+                            MasaNo = "101",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 0,
+                            X = 427,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "102",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 107,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "103",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 123,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "104",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 139,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "105",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 155,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "106",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 171,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 107,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "107",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 187,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "108",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 203,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 109,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "109",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 219,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 110,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "110",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 235,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 111,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "111",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 251,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "112",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 267,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 113,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "113",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 283,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 114,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "114",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 299,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 115,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "115",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 315,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "116",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 331,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 117,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "117",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 347,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 118,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "118",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 363,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 119,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "119",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 379,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 120,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "120",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 395,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 121,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "121",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 411,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 122,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Giriş sırası",
+                            MasaNo = "122",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 180,
+                            X = 427,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 123,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "123",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 124,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "124",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 169
+                        },
+                        new
+                        {
+                            Id = 125,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "125",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 126,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "126",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 201
+                        },
+                        new
+                        {
+                            Id = 127,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "127",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 217
+                        },
+                        new
+                        {
+                            Id = 128,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "128",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 233
+                        },
+                        new
+                        {
+                            Id = 129,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "129",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 249
+                        },
+                        new
+                        {
+                            Id = 130,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta dikey sıra",
+                            MasaNo = "130",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 451,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 131,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "131",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 137
+                        },
+                        new
+                        {
+                            Id = 132,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "132",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 133,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "133",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 169
+                        },
+                        new
+                        {
+                            Id = 134,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "134",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 135,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "135",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 201
+                        },
+                        new
+                        {
+                            Id = 136,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "136",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 217
+                        },
+                        new
+                        {
+                            Id = 137,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "137",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 233
+                        },
+                        new
+                        {
+                            Id = 138,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "138",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 249
+                        },
+                        new
+                        {
+                            Id = 139,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "139",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 140,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sol)",
+                            MasaNo = "140",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 270,
+                            X = 515,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 141,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "141",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 137
+                        },
+                        new
+                        {
+                            Id = 142,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "142",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 153
+                        },
+                        new
+                        {
+                            Id = 143,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "143",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 169
+                        },
+                        new
+                        {
+                            Id = 144,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "144",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 145,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "145",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 201
+                        },
+                        new
+                        {
+                            Id = 146,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "146",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 217
+                        },
+                        new
+                        {
+                            Id = 147,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "147",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 233
+                        },
+                        new
+                        {
+                            Id = 148,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "148",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 249
+                        },
+                        new
+                        {
+                            Id = 149,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "149",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 265
+                        },
+                        new
+                        {
+                            Id = 150,
+                            Aktif = true,
+                            Boyut = 14,
+                            CamKenari = false,
+                            Grup = "Orta ada (sağ)",
+                            MasaNo = "150",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 1,
+                            SandalyeYonu = 90,
+                            X = 531,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 151,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "151",
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PrizVar = true,
                             SalonId = 2,
-                            Satir = 2,
-                            Sutun = 3
+                            SandalyeYonu = 0,
+                            X = 129,
+                            Y = 69
+                        },
+                        new
+                        {
+                            Id = 152,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "152",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 149,
+                            Y = 69
+                        },
+                        new
+                        {
+                            Id = 153,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "153",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 169,
+                            Y = 69
+                        },
+                        new
+                        {
+                            Id = 154,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "154",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 189,
+                            Y = 69
+                        },
+                        new
+                        {
+                            Id = 155,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "155",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 129,
+                            Y = 89
+                        },
+                        new
+                        {
+                            Id = 156,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "156",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 149,
+                            Y = 89
+                        },
+                        new
+                        {
+                            Id = 157,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "157",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 169,
+                            Y = 89
+                        },
+                        new
+                        {
+                            Id = 158,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 1",
+                            MasaNo = "158",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 189,
+                            Y = 89
+                        },
+                        new
+                        {
+                            Id = 159,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "159",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 129,
+                            Y = 165
+                        },
+                        new
+                        {
+                            Id = 160,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "160",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 149,
+                            Y = 165
+                        },
+                        new
+                        {
+                            Id = 161,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "161",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 169,
+                            Y = 165
+                        },
+                        new
+                        {
+                            Id = 162,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "162",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 189,
+                            Y = 165
+                        },
+                        new
+                        {
+                            Id = 163,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "163",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 129,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 164,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "164",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 149,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 165,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "165",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 169,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 166,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 2",
+                            MasaNo = "166",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 189,
+                            Y = 185
+                        },
+                        new
+                        {
+                            Id = 167,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "167",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 129,
+                            Y = 261
+                        },
+                        new
+                        {
+                            Id = 168,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "168",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 149,
+                            Y = 261
+                        },
+                        new
+                        {
+                            Id = 169,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "169",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 169,
+                            Y = 261
+                        },
+                        new
+                        {
+                            Id = 170,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "170",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 189,
+                            Y = 261
+                        },
+                        new
+                        {
+                            Id = 171,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "171",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 129,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 172,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "172",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 149,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 173,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "173",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 169,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 174,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 3",
+                            MasaNo = "174",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 189,
+                            Y = 281
+                        },
+                        new
+                        {
+                            Id = 175,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "175",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 129,
+                            Y = 357
+                        },
+                        new
+                        {
+                            Id = 176,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "176",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 149,
+                            Y = 357
+                        },
+                        new
+                        {
+                            Id = 177,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "177",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 169,
+                            Y = 357
+                        },
+                        new
+                        {
+                            Id = 178,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "178",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 189,
+                            Y = 357
+                        },
+                        new
+                        {
+                            Id = 179,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "179",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 129,
+                            Y = 377
+                        },
+                        new
+                        {
+                            Id = 180,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "180",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 149,
+                            Y = 377
+                        },
+                        new
+                        {
+                            Id = 181,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "181",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 169,
+                            Y = 377
+                        },
+                        new
+                        {
+                            Id = 182,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 4",
+                            MasaNo = "182",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 189,
+                            Y = 377
+                        },
+                        new
+                        {
+                            Id = 183,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "183",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 129,
+                            Y = 453
+                        },
+                        new
+                        {
+                            Id = 184,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "184",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 149,
+                            Y = 453
+                        },
+                        new
+                        {
+                            Id = 185,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "185",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 169,
+                            Y = 453
+                        },
+                        new
+                        {
+                            Id = 186,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "186",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 189,
+                            Y = 453
+                        },
+                        new
+                        {
+                            Id = 187,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "187",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 129,
+                            Y = 473
+                        },
+                        new
+                        {
+                            Id = 188,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "188",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 149,
+                            Y = 473
+                        },
+                        new
+                        {
+                            Id = 189,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "189",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 169,
+                            Y = 473
+                        },
+                        new
+                        {
+                            Id = 190,
+                            Aktif = true,
+                            Boyut = 18,
+                            CamKenari = false,
+                            Grup = "Uzun masa 5",
+                            MasaNo = "190",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 189,
+                            Y = 473
+                        },
+                        new
+                        {
+                            Id = 191,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 1",
+                            MasaNo = "191",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 340,
+                            Y = 100
+                        },
+                        new
+                        {
+                            Id = 192,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 1",
+                            MasaNo = "192",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 72,
+                            X = 359,
+                            Y = 114
+                        },
+                        new
+                        {
+                            Id = 193,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 1",
+                            MasaNo = "193",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 144,
+                            X = 352,
+                            Y = 136
+                        },
+                        new
+                        {
+                            Id = 194,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 1",
+                            MasaNo = "194",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 216,
+                            X = 328,
+                            Y = 136
+                        },
+                        new
+                        {
+                            Id = 195,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 1",
+                            MasaNo = "195",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 288,
+                            X = 321,
+                            Y = 114
+                        },
+                        new
+                        {
+                            Id = 196,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 2",
+                            MasaNo = "196",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 340,
+                            Y = 260
+                        },
+                        new
+                        {
+                            Id = 197,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 2",
+                            MasaNo = "197",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 72,
+                            X = 359,
+                            Y = 274
+                        },
+                        new
+                        {
+                            Id = 198,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 2",
+                            MasaNo = "198",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 144,
+                            X = 352,
+                            Y = 296
+                        },
+                        new
+                        {
+                            Id = 199,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 2",
+                            MasaNo = "199",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 216,
+                            X = 328,
+                            Y = 296
+                        },
+                        new
+                        {
+                            Id = 200,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 2",
+                            MasaNo = "200",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 288,
+                            X = 321,
+                            Y = 274
+                        },
+                        new
+                        {
+                            Id = 201,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 3",
+                            MasaNo = "201",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 340,
+                            Y = 420
+                        },
+                        new
+                        {
+                            Id = 202,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 3",
+                            MasaNo = "202",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 72,
+                            X = 359,
+                            Y = 434
+                        },
+                        new
+                        {
+                            Id = 203,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 3",
+                            MasaNo = "203",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 144,
+                            X = 352,
+                            Y = 456
+                        },
+                        new
+                        {
+                            Id = 204,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 3",
+                            MasaNo = "204",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 216,
+                            X = 328,
+                            Y = 456
+                        },
+                        new
+                        {
+                            Id = 205,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 3",
+                            MasaNo = "205",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 288,
+                            X = 321,
+                            Y = 434
+                        },
+                        new
+                        {
+                            Id = 206,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 4",
+                            MasaNo = "206",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 450,
+                            Y = 100
+                        },
+                        new
+                        {
+                            Id = 207,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 4",
+                            MasaNo = "207",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 72,
+                            X = 469,
+                            Y = 114
+                        },
+                        new
+                        {
+                            Id = 208,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 4",
+                            MasaNo = "208",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 144,
+                            X = 462,
+                            Y = 136
+                        },
+                        new
+                        {
+                            Id = 209,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 4",
+                            MasaNo = "209",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 216,
+                            X = 438,
+                            Y = 136
+                        },
+                        new
+                        {
+                            Id = 210,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 4",
+                            MasaNo = "210",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 288,
+                            X = 431,
+                            Y = 114
+                        },
+                        new
+                        {
+                            Id = 211,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 5",
+                            MasaNo = "211",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 450,
+                            Y = 260
+                        },
+                        new
+                        {
+                            Id = 212,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 5",
+                            MasaNo = "212",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 72,
+                            X = 469,
+                            Y = 274
+                        },
+                        new
+                        {
+                            Id = 213,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 5",
+                            MasaNo = "213",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 144,
+                            X = 462,
+                            Y = 296
+                        },
+                        new
+                        {
+                            Id = 214,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 5",
+                            MasaNo = "214",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 216,
+                            X = 438,
+                            Y = 296
+                        },
+                        new
+                        {
+                            Id = 215,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 5",
+                            MasaNo = "215",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 288,
+                            X = 431,
+                            Y = 274
+                        },
+                        new
+                        {
+                            Id = 216,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 6",
+                            MasaNo = "216",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 450,
+                            Y = 420
+                        },
+                        new
+                        {
+                            Id = 217,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 6",
+                            MasaNo = "217",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 72,
+                            X = 469,
+                            Y = 434
+                        },
+                        new
+                        {
+                            Id = 218,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 6",
+                            MasaNo = "218",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 144,
+                            X = 462,
+                            Y = 456
+                        },
+                        new
+                        {
+                            Id = 219,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 6",
+                            MasaNo = "219",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 216,
+                            X = 438,
+                            Y = 456
+                        },
+                        new
+                        {
+                            Id = 220,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Yuvarlak 6",
+                            MasaNo = "220",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 288,
+                            X = 431,
+                            Y = 434
+                        },
+                        new
+                        {
+                            Id = 221,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 1",
+                            MasaNo = "221",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 65
+                        },
+                        new
+                        {
+                            Id = 222,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 1",
+                            MasaNo = "222",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 65
+                        },
+                        new
+                        {
+                            Id = 223,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 1",
+                            MasaNo = "223",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 625,
+                            Y = 83
+                        },
+                        new
+                        {
+                            Id = 224,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 2",
+                            MasaNo = "224",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 127
+                        },
+                        new
+                        {
+                            Id = 225,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 2",
+                            MasaNo = "225",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 127
+                        },
+                        new
+                        {
+                            Id = 226,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 2",
+                            MasaNo = "226",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 616,
+                            Y = 145
+                        },
+                        new
+                        {
+                            Id = 227,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 2",
+                            MasaNo = "227",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 634,
+                            Y = 145
+                        },
+                        new
+                        {
+                            Id = 228,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 3",
+                            MasaNo = "228",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 189
+                        },
+                        new
+                        {
+                            Id = 229,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 3",
+                            MasaNo = "229",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 189
+                        },
+                        new
+                        {
+                            Id = 230,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 3",
+                            MasaNo = "230",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 616,
+                            Y = 207
+                        },
+                        new
+                        {
+                            Id = 231,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 3",
+                            MasaNo = "231",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 634,
+                            Y = 207
+                        },
+                        new
+                        {
+                            Id = 232,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 4",
+                            MasaNo = "232",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 251
+                        },
+                        new
+                        {
+                            Id = 233,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 4",
+                            MasaNo = "233",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 251
+                        },
+                        new
+                        {
+                            Id = 234,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 4",
+                            MasaNo = "234",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 616,
+                            Y = 269
+                        },
+                        new
+                        {
+                            Id = 235,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 4",
+                            MasaNo = "235",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 634,
+                            Y = 269
+                        },
+                        new
+                        {
+                            Id = 236,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 5",
+                            MasaNo = "236",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 313
+                        },
+                        new
+                        {
+                            Id = 237,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 5",
+                            MasaNo = "237",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 313
+                        },
+                        new
+                        {
+                            Id = 238,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 5",
+                            MasaNo = "238",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 616,
+                            Y = 331
+                        },
+                        new
+                        {
+                            Id = 239,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 5",
+                            MasaNo = "239",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 634,
+                            Y = 331
+                        },
+                        new
+                        {
+                            Id = 240,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 6",
+                            MasaNo = "240",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 375
+                        },
+                        new
+                        {
+                            Id = 241,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 6",
+                            MasaNo = "241",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 375
+                        },
+                        new
+                        {
+                            Id = 242,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 6",
+                            MasaNo = "242",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 616,
+                            Y = 393
+                        },
+                        new
+                        {
+                            Id = 243,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 6",
+                            MasaNo = "243",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 634,
+                            Y = 393
+                        },
+                        new
+                        {
+                            Id = 244,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 7",
+                            MasaNo = "244",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 437
+                        },
+                        new
+                        {
+                            Id = 245,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 7",
+                            MasaNo = "245",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 437
+                        },
+                        new
+                        {
+                            Id = 246,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 7",
+                            MasaNo = "246",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 616,
+                            Y = 455
+                        },
+                        new
+                        {
+                            Id = 247,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 7",
+                            MasaNo = "247",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 634,
+                            Y = 455
+                        },
+                        new
+                        {
+                            Id = 248,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 8",
+                            MasaNo = "248",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 616,
+                            Y = 499
+                        },
+                        new
+                        {
+                            Id = 249,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 8",
+                            MasaNo = "249",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 0,
+                            X = 634,
+                            Y = 499
+                        },
+                        new
+                        {
+                            Id = 250,
+                            Aktif = true,
+                            Boyut = 16,
+                            CamKenari = false,
+                            Grup = "Oda 8",
+                            MasaNo = "250",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PrizVar = true,
+                            SalonId = 2,
+                            SandalyeYonu = 180,
+                            X = 625,
+                            Y = 517
                         });
                 });
 
@@ -656,6 +4033,654 @@ namespace CalismaSalonu.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CalismaSalonu.Entities.PlanOgesi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Aktif")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Genislik")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Metin")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("OlusturmaTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SalonId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Tur")
+                        .HasColumnType("int");
+
+                    b.Property<int>("X")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Y")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Yukseklik")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SalonId");
+
+                    b.ToTable("PlanOgeleri", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aktif = true,
+                            Genislik = 518,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 1,
+                            X = 84,
+                            Y = 50,
+                            Yukseklik = 318
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aktif = true,
+                            Genislik = 518,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 3,
+                            X = 84,
+                            Y = 46,
+                            Yukseklik = 4
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Aktif = true,
+                            Genislik = 518,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 3,
+                            X = 84,
+                            Y = 368,
+                            Yukseklik = 4
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 2,
+                            X = 602,
+                            Y = 46,
+                            Yukseklik = 326
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 2,
+                            X = 80,
+                            Y = 46,
+                            Yukseklik = 87
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 2,
+                            X = 80,
+                            Y = 173,
+                            Yukseklik = 72
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 2,
+                            X = 80,
+                            Y = 285,
+                            Yukseklik = 87
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Aktif = true,
+                            Genislik = 8,
+                            Metin = "Çıkış",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 4,
+                            X = 78,
+                            Y = 133,
+                            Yukseklik = 40
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Aktif = true,
+                            Genislik = 8,
+                            Metin = "Giriş",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 4,
+                            X = 78,
+                            Y = 245,
+                            Yukseklik = 40
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Pencere",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 6,
+                            X = 343,
+                            Y = 38,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Pencere",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 6,
+                            X = 343,
+                            Y = 381,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Koridor",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 1,
+                            Tur = 6,
+                            X = 267,
+                            Y = 209,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Aktif = true,
+                            Genislik = 580,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 1,
+                            X = 80,
+                            Y = 36,
+                            Yukseklik = 508
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Aktif = true,
+                            Genislik = 432,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 3,
+                            X = 80,
+                            Y = 36,
+                            Yukseklik = 4
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Aktif = true,
+                            Genislik = 432,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 3,
+                            X = 80,
+                            Y = 540,
+                            Yukseklik = 4
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 2,
+                            X = 76,
+                            Y = 36,
+                            Yukseklik = 232
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 2,
+                            X = 76,
+                            Y = 312,
+                            Yukseklik = 232
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 2,
+                            X = 660,
+                            Y = 36,
+                            Yukseklik = 508
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Aktif = true,
+                            Genislik = 8,
+                            Metin = "Giriş",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 76,
+                            Y = 268,
+                            Yukseklik = 44
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Pencere",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 296,
+                            Y = 24,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Pencere",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 296,
+                            Y = 556,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 1\n3 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 44,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 66,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 2\n4 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 106,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 128,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 3\n4 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 168,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 190,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 4\n4 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 230,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 252,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 5\n4 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 292,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 314,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 6\n4 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 354,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 376,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 7\n4 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 416,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 438,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Aktif = true,
+                            Genislik = 136,
+                            Metin = "Oda 8\n3 kişilik",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 5,
+                            X = 520,
+                            Y = 478,
+                            Yukseklik = 60
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Aktif = true,
+                            Genislik = 4,
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 4,
+                            X = 518,
+                            Y = 500,
+                            Yukseklik = 16
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Uzun masa 1",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 248,
+                            Y = 80,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Uzun masa 2",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 248,
+                            Y = 176,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Uzun masa 3",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 248,
+                            Y = 272,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Uzun masa 4",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 248,
+                            Y = 368,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Uzun masa 5",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 248,
+                            Y = 464,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Yuvarlak 1",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 340,
+                            Y = 174,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Yuvarlak 2",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 340,
+                            Y = 334,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Yuvarlak 3",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 340,
+                            Y = 494,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Yuvarlak 4",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 450,
+                            Y = 174,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Yuvarlak 5",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 450,
+                            Y = 334,
+                            Yukseklik = 0
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Aktif = true,
+                            Genislik = 0,
+                            Metin = "Yuvarlak 6",
+                            OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SalonId = 2,
+                            Tur = 6,
+                            X = 450,
+                            Y = 494,
+                            Yukseklik = 0
+                        });
+                });
+
             modelBuilder.Entity("CalismaSalonu.Entities.Rezervasyon", b =>
                 {
                     b.Property<int>("Id")
@@ -721,6 +4746,12 @@ namespace CalismaSalonu.DataAccess.Migrations
                     b.Property<DateTime>("OlusturmaTarihi")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("PlanGenislik")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PlanYukseklik")
+                        .HasColumnType("int");
+
                     b.Property<int>("Tur")
                         .HasColumnType("int");
 
@@ -732,19 +4763,23 @@ namespace CalismaSalonu.DataAccess.Migrations
                         new
                         {
                             Id = 1,
-                            Aciklama = "Konuşmanın yasak olduğu bireysel çalışma salonu",
+                            Aciklama = "150 kişilik bireysel çalışma salonu",
                             Ad = "Sessiz Salon",
                             Aktif = true,
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PlanGenislik = 640,
+                            PlanYukseklik = 410,
                             Tur = 1
                         },
                         new
                         {
                             Id = 2,
-                            Aciklama = "Grup halinde çalışmaya uygun salon",
+                            Aciklama = "Odalar, uzun ve yuvarlak masalardan oluşan 100 kişilik salon",
                             Ad = "Grup Çalışma Salonu",
                             Aktif = true,
                             OlusturmaTarihi = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PlanGenislik = 700,
+                            PlanYukseklik = 570,
                             Tur = 2
                         });
                 });
@@ -971,6 +5006,17 @@ namespace CalismaSalonu.DataAccess.Migrations
                     b.Navigation("UyeAbonelik");
                 });
 
+            modelBuilder.Entity("CalismaSalonu.Entities.PlanOgesi", b =>
+                {
+                    b.HasOne("CalismaSalonu.Entities.Salon", "Salon")
+                        .WithMany("PlanOgeleri")
+                        .HasForeignKey("SalonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Salon");
+                });
+
             modelBuilder.Entity("CalismaSalonu.Entities.Rezervasyon", b =>
                 {
                     b.HasOne("CalismaSalonu.Entities.Masa", "Masa")
@@ -1029,6 +5075,8 @@ namespace CalismaSalonu.DataAccess.Migrations
             modelBuilder.Entity("CalismaSalonu.Entities.Salon", b =>
                 {
                     b.Navigation("Masalar");
+
+                    b.Navigation("PlanOgeleri");
                 });
 
             modelBuilder.Entity("CalismaSalonu.Entities.Uye", b =>

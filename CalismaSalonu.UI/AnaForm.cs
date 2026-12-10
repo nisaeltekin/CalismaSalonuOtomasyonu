@@ -38,6 +38,7 @@ public class AnaForm : RibbonForm
 
         RibbonOlustur();
         DurumCubugunuOlustur();
+        Shown += (s, e) => FormAc<SalonPlaniForm>();
     }
 
     private void RibbonOlustur()
@@ -45,7 +46,7 @@ public class AnaForm : RibbonForm
         // ---- Salon ----
         var sayfaSalon = Sayfa("Salon");
         Grup(sayfaSalon, "Salon",
-            Buton("Salon Planı", "svgimages/business objects/bo_dashboard.svg", (s, e) => Yakinda()),
+            Buton("Salon Planı", "svgimages/business objects/bo_dashboard.svg", (s, e) => FormAc<SalonPlaniForm>()),
             Buton("Aktif Oturumlar", "svgimages/business objects/bo_scheduler.svg", (s, e) => Yakinda()));
         Grup(sayfaSalon, "Genel Bakış",
             Buton("Dashboard", "svgimages/dashboards/chart.svg", (s, e) => Yakinda()));

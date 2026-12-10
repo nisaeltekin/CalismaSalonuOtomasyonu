@@ -37,9 +37,9 @@ public class MasaService : BaseService<Masa>
             throw new IsKuraliException("Masa için bir salon seçilmelidir.");
         if (_masaRepo.VarMi(x => x.SalonId == m.SalonId && x.MasaNo == m.MasaNo && x.Id != m.Id))
             throw new IsKuraliException($"Bu salonda {m.MasaNo} numaralı masa zaten var.");
-        if (_masaRepo.VarMi(x => x.Aktif && x.SalonId == m.SalonId && x.Satir == m.Satir
-                              && x.Sutun == m.Sutun && x.Id != m.Id))
-            throw new IsKuraliException("Salon planında bu konumda (satır/sütun) başka bir masa var.");
+        if (_masaRepo.VarMi(x => x.Aktif && x.SalonId == m.SalonId && x.X == m.X
+                       && x.Y == m.Y && x.Id != m.Id))
+            throw new IsKuraliException("Salon planında bu konumda başka bir masa var.");
     }
 
     protected override void SilmeKontrolu(int id)
