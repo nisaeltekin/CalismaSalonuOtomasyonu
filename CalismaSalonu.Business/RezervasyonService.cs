@@ -49,6 +49,8 @@ public class RezervasyonService
         var r = _rezervasyonRepo.GetirId(rezervasyonId) ?? throw new IsKuraliException("Rezervasyon bulunamadı.");
         if (r.Durum != RezervasyonDurumu.Bekliyor)
             throw new IsKuraliException("Sadece bekleyen rezervasyonların durumu değiştirilebilir.");
+        if (yeniDurum == RezervasyonDurumu.Gelmedi && r.BaslangicZamani > DateTime.Now)
+            throw new IsKuraliException("Henüz başlamamış bir rezervasyon \"Gelmedi\" olarak işaretlenemez.");
         r.Durum = yeniDurum;
         _rezervasyonRepo.Guncelle(r);
     }

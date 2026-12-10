@@ -40,8 +40,9 @@ public record UyeListeSatiri(
     [property: DisplayName("Paket Bitiş")] DateTime? PaketBitis,
     [property: DisplayName("Kayıt Tarihi")] DateTime KayitTarihi);
 
-public class UyelerForm : XtraForm
+public class UyelerForm : XtraForm, IYenilenebilirForm
 {
+    public void Yenile() => Yukle();
     private static readonly Font KalinFont = new("Segoe UI", 9.75f, FontStyle.Bold);
 
     private readonly UyeService _uyeService = new();

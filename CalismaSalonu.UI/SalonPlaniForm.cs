@@ -6,8 +6,9 @@ using DevExpress.XtraEditors.Controls;
 
 namespace CalismaSalonu.UI;
 
-public class SalonPlaniForm : XtraForm
+public class SalonPlaniForm : XtraForm, IYenilenebilirForm
 {
+    public void Yenile() => Ciz();
     private readonly SalonService _salonService = new();
     private readonly MasaService _masaService = new();
     private readonly RezervasyonService _rezervasyonService = new();
@@ -49,6 +50,7 @@ public class SalonPlaniForm : XtraForm
             Lejant("Boş", MasaOgesi.BosRenk),
             Lejant("Dolu", MasaOgesi.DoluRenk),
             Lejant("Rezerve (1 saat içinde)", MasaOgesi.RezerveRenk),
+                        GunIciLejant(),
             lblOzet
         });
 
@@ -81,6 +83,18 @@ public class SalonPlaniForm : XtraForm
         return etiket;
     }
 
+    private static LabelControl GunIciLejant()
+    {
+        var etiket = new LabelControl
+        {
+            Text = "◥ Bugün ilerleyen saatte rezerve",
+            Margin = new Padding(16, 6, 0, 0)
+        };
+        etiket.Appearance.ForeColor = MasaOgesi.GunIciRezervasyonRenk;
+        etiket.Appearance.Font = new Font("Segoe UI Semibold", 9.5f);
+        return etiket;
+    }
+
     private void SalonlariYukle()
     {
         Mesaj.Dene(() =>
@@ -100,14 +114,23 @@ public class SalonPlaniForm : XtraForm
         Mesaj.Dene(() =>
         {
             var simdi = DateTime.Now;
+            var birSaatSonra = simdi.AddHours(1);
             var masalar = _masaService.SalonMasalari(salonId);
-            var yaklasanlar = _rezervasyonService.Listele(simdi, simdi.AddHours(1))
+
+            // Bugünün bekleyen rezervasyonları (şu andan gün sonuna kadar)
+            var bugunkuRezervasyonlar = _rezervasyonService.Listele(simdi, DateTime.Today.AddDays(1))
                 .Where(r => r.Durum == RezervasyonDurumu.Bekliyor)
                 .ToList();
 
             plan.Yukle(
                 _salonService.PlanOgeleri(salonId),
-                masalar.Select(m => new MasaOgesi(m, yaklasanlar.FirstOrDefault(r => r.MasaId == m.Id))));
+                masalar.Select(m =>
+                {
+                    var masaninkiler = bugunkuRezervasyonlar.Where(r => r.MasaId == m.Id).ToList();
+                    var yaklasan = masaninkiler.FirstOrDefault(r => r.BaslangicZamani < birSaatSonra);   // sarı
+                    var gunIci = masaninkiler.Where(r => r.BaslangicZamani >= birSaatSonra);          // turuncu köşe
+                    return new MasaOgesi(m, yaklasan, gunIci);
+                }));
 
             int dolu = masalar.Count(m => m.DoluMu);
             int oran = masalar.Count == 0 ? 0 : 100 * dolu / masalar.Count;
@@ -115,25 +138,31 @@ public class SalonPlaniForm : XtraForm
         });
     }
 
+    /// <summary>Masaya tıklanınca önce işlem seçtirir (giriş / çıkış / rezervasyon), sonra ilgili pencereyi açar.</summary>
     private void MasaTiklandi(MasaOgesi masa)
     {
         yenilemeTimer.Stop();   // pencere açıkken plan yenilenmesin
         Mesaj.Dene(() =>
         {
-            DialogResult sonuc;
-            if (masa.AktifOturum is { } oturum)
+            MasaIslemi islem;
+            using (var secim = new MasaIslemSecimForm(masa))
             {
-                using var form = new OturumKapatForm(oturum.Id);
-                sonuc = form.ShowDialog(this);
-            }
-            else
-            {
-                using var form = new OturumAcForm(masa.Masa, masa.YaklasanRezervasyon);
-                sonuc = form.ShowDialog(this);
+                if (secim.ShowDialog(this) != DialogResult.OK) return;
+                islem = secim.Secim;
             }
 
-            if (sonuc == DialogResult.OK)
-                Ciz();
+            Form form = islem switch
+            {
+                MasaIslemi.Cikis => new OturumKapatForm(masa.AktifOturum!.Id),
+                MasaIslemi.Rezervasyon => new RezervasyonEkleForm(masa.Masa),
+                _ => new OturumAcForm(masa.Masa, masa.YaklasanRezervasyon)
+            };
+
+            using (form)
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                    Ciz();
+            }
         });
         yenilemeTimer.Start();
     }

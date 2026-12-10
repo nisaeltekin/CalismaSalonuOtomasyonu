@@ -13,6 +13,10 @@ public class UyeDuzenleForm : XtraForm
     private readonly Uye _uye;
     private readonly bool _yeniKayit;
 
+    /// <summary>Kayıt başarılı olursa üyenin Id'si (yeni üyelerde veritabanının verdiği Id).</summary>
+    public int? KaydedilenUyeId { get; private set; }
+    public string KaydedilenUyeAdi => _uye.AdSoyad;
+
     private readonly TextEdit txtAd = new();
     private readonly TextEdit txtSoyad = new();
     private readonly TextEdit txtTc = new();
@@ -152,6 +156,7 @@ public class UyeDuzenleForm : XtraForm
 
         if (basarili)
         {
+            KaydedilenUyeId = _uye.Id;
             DialogResult = DialogResult.OK;
             Close();
         }

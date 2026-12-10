@@ -39,6 +39,9 @@ public class AnaForm : RibbonForm
         RibbonOlustur();
         DurumCubugunuOlustur();
         Shown += (s, e) => FormAc<SalonPlaniForm>();
+
+        // Sekmeler arasında geçiş yapılınca açılan ekran verilerini yeniler
+        MdiChildActivate += (s, e) => (ActiveMdiChild as IYenilenebilirForm)?.Yenile();
     }
 
     private void RibbonOlustur()
@@ -47,7 +50,7 @@ public class AnaForm : RibbonForm
         var sayfaSalon = Sayfa("Salon");
         Grup(sayfaSalon, "Salon",
             Buton("Salon Planı", "svgimages/business objects/bo_dashboard.svg", (s, e) => FormAc<SalonPlaniForm>()),
-            Buton("Aktif Oturumlar", "svgimages/business objects/bo_scheduler.svg", (s, e) => Yakinda()));
+            Buton("Aktif Oturumlar", "svgimages/business objects/bo_scheduler.svg", (s, e) => FormAc<AktifOturumlarForm>()));
         Grup(sayfaSalon, "Genel Bakış",
             Buton("Dashboard", "svgimages/dashboards/chart.svg", (s, e) => Yakinda()));
 
@@ -55,7 +58,7 @@ public class AnaForm : RibbonForm
         var sayfaUye = Sayfa("Üyeler");
         Grup(sayfaUye, "Üye İşlemleri",
             Buton("Üyeler", "svgimages/business objects/bo_customer.svg", (s, e) => FormAc<UyelerForm>()),
-            Buton("Rezervasyonlar", "svgimages/business objects/bo_appointment.svg", (s, e) => Yakinda()));
+            Buton("Rezervasyonlar", "svgimages/business objects/bo_appointment.svg", (s, e) => FormAc<RezervasyonlarForm>()));
 
         // ---- Raporlar ----
         var sayfaRapor = Sayfa("Raporlar");

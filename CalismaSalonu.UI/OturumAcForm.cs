@@ -26,18 +26,9 @@ public class OturumAcForm : XtraForm
     public OturumAcForm(Masa masa, Rezervasyon? rezervasyon)
     {
         _masa = masa;
-        ArayuzYardimci.DialogAyarla(this, $"Masaya Giriş - {masa.MasaNo}", 520, 230);
+        ArayuzYardimci.DialogAyarla(this, $"Masaya Giriş - {masa.MasaNo}", 520, 270);
 
-        // Aranabilir üye listesi (DevExpress SearchLookUpEdit)
-        var simdi = DateTime.Now;
-        slkUye.Properties.DataSource = _uyeService.ListeleAboneliklerle()
-            .Select(u => new UyeSecimSatiri(u.Id, u.AdSoyad, u.TcKimlikNo, u.Telefon,
-                                            u.GecerliAbonelik(simdi)?.Paket.Ad ?? "Yok"))
-            .ToList();
-        slkUye.Properties.DisplayMember = nameof(UyeSecimSatiri.AdSoyad);
-        slkUye.Properties.ValueMember = nameof(UyeSecimSatiri.Id);
-        slkUye.Properties.NullText = "Üye seçin veya arayın...";
-        slkUye.Properties.PopupFormSize = new Size(600, 320);
+        UyeSecimYardimcisi.Hazirla(slkUye, _uyeService);
 
         // Masa rezerveyse rezervasyon sahibi otomatik seçilir
         if (rezervasyon is not null)
@@ -53,6 +44,7 @@ public class OturumAcForm : XtraForm
         var layout = new LayoutControl { Dock = DockStyle.Fill };
         layout.AddItem("Masa", lblMasa);
         layout.AddItem("Üye", slkUye);
+        layout.AddItem(" ", UyeSecimYardimcisi.YeniUyeButonu(this, slkUye, _uyeService));
 
         Controls.Add(layout);
         Controls.Add(ArayuzYardimci.AltButonPaneli(btnIptal, btnGiris));

@@ -205,17 +205,24 @@ public class MasaOgesi : CizimOgesi
     public static readonly Color BosRenk = Color.FromArgb(192, 221, 151);
     public static readonly Color DoluRenk = Color.FromArgb(247, 193, 193);
     public static readonly Color RezerveRenk = Color.FromArgb(250, 199, 117);
+    public static readonly Color GunIciRezervasyonRenk = Color.FromArgb(230, 115, 20);
 
     public Masa Masa { get; }
     public Oturum? AktifOturum { get; }
     public Rezervasyon? YaklasanRezervasyon { get; }
     public bool Vurgulu { get; set; }
 
-    public MasaOgesi(Masa masa, Rezervasyon? yaklasanRezervasyon)
+    /// <summary>Bugün ilerleyen saatlerde (1 saatten sonra) başlayacak bekleyen rezervasyonlar.</summary>
+    public IReadOnlyList<Rezervasyon> GunIciRezervasyonlar { get; }
+
+    public MasaOgesi(Masa masa, Rezervasyon? yaklasanRezervasyon, IEnumerable<Rezervasyon>? gunIciRezervasyonlar = null)
     {
         Masa = masa;
         AktifOturum = masa.Oturumlar.FirstOrDefault(o => o.DevamEdiyorMu);
         YaklasanRezervasyon = yaklasanRezervasyon;
+        GunIciRezervasyonlar = (gunIciRezervasyonlar ?? Enumerable.Empty<Rezervasyon>())
+            .OrderBy(r => r.BaslangicZamani)
+            .ToList();
     }
 
     public MasaDurumu Durum =>
@@ -275,6 +282,21 @@ public class MasaOgesi : CizimOgesi
         using (var kalem = new Pen(Vurgulu ? Color.FromArgb(24, 95, 165) : kenar, Vurgulu ? 2.5f : 1f))
             g.DrawRectangle(kalem, masaAlani.X, masaAlani.Y, masaAlani.Width, masaAlani.Height);
 
+        // Bugün ilerleyen saatlerde rezervasyonu varsa sağ üst köşeye turuncu üçgen
+        if (GunIciRezervasyonlar.Count > 0)
+        {
+            float boy = Math.Min(w, h) * 0.38f;
+            float sag = masaAlani.Right;
+            float ust = masaAlani.Top;
+            using var isaret = new SolidBrush(GunIciRezervasyonRenk);
+            g.FillPolygon(isaret, new[]
+            {
+                new PointF(sag - boy, ust),
+                new PointF(sag, ust),
+                new PointF(sag, ust + boy)
+            });
+        }
+
         using var yazi = new Font("Segoe UI", Math.Max(7f, Math.Min(w, h) * 0.46f), FontStyle.Bold, GraphicsUnit.Pixel);
         using var yaziFircasi = new SolidBrush(Color.FromArgb(40, 40, 38));
         g.DrawString(Masa.MasaNo, yazi, yaziFircasi, merkez, Ortala);
@@ -292,6 +314,9 @@ public class MasaOgesi : CizimOgesi
                 $"Rezerve: {YaklasanRezervasyon!.BaslangicZamani:HH:mm} - {YaklasanRezervasyon.BitisZamani:HH:mm}",
             _ => "Boş"
         });
+
+        foreach (var r in GunIciRezervasyonlar)
+            satirlar.Add($"Bugün {r.BaslangicZamani:HH:mm} - {r.BitisZamani:HH:mm} arası rezervasyonu var");
 
         var ozellikler = new List<string>();
         if (Masa.PrizVar) ozellikler.Add("Priz var");
