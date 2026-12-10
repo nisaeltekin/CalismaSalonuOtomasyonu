@@ -1,0 +1,156 @@
+﻿using CalismaSalonu.Business;
+using DevExpress.Utils;
+using DevExpress.Utils.Svg;
+using DevExpress.XtraBars;
+using DevExpress.XtraBars.Docking2010;
+using DevExpress.XtraBars.Docking2010.Views.Tabbed;
+using DevExpress.XtraBars.Ribbon;
+
+namespace CalismaSalonu.UI;
+
+public class AnaForm : RibbonForm
+{
+    private readonly RibbonControl ribbon = new();
+    private readonly RibbonStatusBar statusBar = new();
+    private readonly DocumentManager documentManager = new();
+    private readonly BarStaticItem lblKullanici = new();
+    private readonly BarStaticItem lblSaat = new();
+    private readonly System.Windows.Forms.Timer saatTimer = new() { Interval = 1000 };
+
+    public AnaForm()
+    {
+        Text = "Çalışma Salonu Otomasyonu";
+        WindowState = FormWindowState.Maximized;
+        IsMdiContainer = true;
+
+        ribbon.RibbonStyle = RibbonControlStyle.Office2019;
+        ribbon.ShowApplicationButton = DefaultBoolean.False;
+        ribbon.ToolbarLocation = RibbonQuickAccessToolbarLocation.Hidden;
+        statusBar.Ribbon = ribbon;
+        Ribbon = ribbon;
+        StatusBar = statusBar;
+        Controls.Add(statusBar);
+        Controls.Add(ribbon);
+
+        // Açılan ekranlar sekme (tab) olarak görünür
+        documentManager.MdiParent = this;
+        documentManager.View = new TabbedView();
+
+        RibbonOlustur();
+        DurumCubugunuOlustur();
+    }
+
+    private void RibbonOlustur()
+    {
+        // ---- Salon ----
+        var sayfaSalon = Sayfa("Salon");
+        Grup(sayfaSalon, "Salon",
+            Buton("Salon Planı", "svgimages/business objects/bo_dashboard.svg", (s, e) => Yakinda()),
+            Buton("Aktif Oturumlar", "svgimages/business objects/bo_scheduler.svg", (s, e) => Yakinda()));
+        Grup(sayfaSalon, "Genel Bakış",
+            Buton("Dashboard", "svgimages/dashboards/chart.svg", (s, e) => Yakinda()));
+
+        // ---- Üyeler ----
+        var sayfaUye = Sayfa("Üyeler");
+        Grup(sayfaUye, "Üye İşlemleri",
+            Buton("Üyeler", "svgimages/business objects/bo_customer.svg", (s, e) => Yakinda()),
+            Buton("Rezervasyonlar", "svgimages/business objects/bo_appointment.svg", (s, e) => Yakinda()));
+
+        // ---- Raporlar ----
+        var sayfaRapor = Sayfa("Raporlar");
+        Grup(sayfaRapor, "Raporlar",
+            Buton("Ödemeler", "svgimages/business objects/bo_sale.svg", (s, e) => Yakinda()),
+            Buton("Raporlar", "svgimages/business objects/bo_report.svg", (s, e) => Yakinda()));
+
+        // ---- Yapay Zeka ----
+        var sayfaAI = Sayfa("Asistan");
+        Grup(sayfaAI, "Yapay Zeka",
+            Buton("Salon Asistanı", "svgimages/business objects/bo_lead.svg", (s, e) => Yakinda()));
+
+        // ---- Yönetim (sadece yönetici görür) ----
+        var sayfaYonetim = Sayfa("Yönetim");
+        Grup(sayfaYonetim, "Tanımlar",
+            Buton("Paketler", "svgimages/business objects/bo_product.svg", (s, e) => Yakinda()),
+            Buton("Salon ve Masalar", "svgimages/business objects/bo_department.svg", (s, e) => Yakinda()),
+            Buton("Personel", "svgimages/business objects/bo_employee.svg", (s, e) => Yakinda()));
+        sayfaYonetim.Visible = AktifKullanici.YoneticiMi;
+
+        // ---- Oturum kapat ----
+        Grup(sayfaSalon, "Hesap",
+            Buton("Oturumu Kapat", "svgimages/actions/close.svg", (s, e) => OturumuKapat()));
+    }
+
+    private void DurumCubugunuOlustur()
+    {
+        var p = AktifKullanici.Personel;
+        lblKullanici.Caption = p is null ? "" : $"👤 {p.AdSoyad} ({p.RolAciklamasi})";
+        lblSaat.Alignment = BarItemLinkAlignment.Right;
+
+        ribbon.Items.AddRange(new BarItem[] { lblKullanici, lblSaat });
+        statusBar.ItemLinks.Add(lblKullanici);
+        statusBar.ItemLinks.Add(lblSaat);
+
+        saatTimer.Tick += (s, e) => lblSaat.Caption = DateTime.Now.ToString("dd MMMM yyyy dddd  HH:mm:ss");
+        saatTimer.Start();
+    }
+
+    // ---------- Yardımcı metotlar ----------
+
+    private RibbonPage Sayfa(string baslik)
+    {
+        var sayfa = new RibbonPage(baslik);
+        ribbon.Pages.Add(sayfa);
+        return sayfa;
+    }
+
+    private static void Grup(RibbonPage sayfa, string baslik, params BarButtonItem[] butonlar)
+    {
+        var grup = new RibbonPageGroup(baslik) { AllowTextClipping = false };
+        foreach (var b in butonlar)
+            grup.ItemLinks.Add(b);
+        sayfa.Groups.Add(grup);
+    }
+
+    private BarButtonItem Buton(string baslik, string svgYolu, ItemClickEventHandler tiklaninca)
+    {
+        var buton = new BarButtonItem(ribbon.Manager, baslik)
+        {
+            RibbonStyle = RibbonItemStyles.Large
+        };
+        buton.ImageOptions.SvgImage = SvgGetir(svgYolu);
+        buton.ItemClick += tiklaninca;
+        return buton;
+    }
+
+    /// <summary>DevExpress'in hazır ikon kütüphanesinden SVG ikon getirir; bulunamazsa ikonsuz devam eder.</summary>
+    private static SvgImage? SvgGetir(string yol)
+    {
+        try { return DevExpress.Images.ImageResourceCache.Default.GetSvgImage(yol); }
+        catch { return null; }
+    }
+
+    /// <summary>
+    /// Generic form açıcı: form zaten açıksa öne getirir, değilse yeni sekme olarak açar.
+    /// </summary>
+    public void FormAc<T>() where T : Form, new()
+    {
+        var acik = MdiChildren.OfType<T>().FirstOrDefault();
+        if (acik is not null)
+        {
+            acik.Activate();
+            return;
+        }
+        var form = new T { MdiParent = this };
+        form.Show();
+    }
+
+    private static void Yakinda() => Mesaj.Bilgi("Bu ekran bir sonraki adımda eklenecek.");
+
+    private void OturumuKapat()
+    {
+        if (!Mesaj.Onay("Oturumu kapatmak istediğinize emin misiniz?"))
+            return;
+        AktifKullanici.CikisYap();
+        Application.Restart();
+    }
+}

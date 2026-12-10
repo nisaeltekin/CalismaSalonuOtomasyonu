@@ -3,9 +3,11 @@
   <ItemGroup>
     <ProjectReference Include="..\CalismaSalonu.Entities\CalismaSalonu.Entities.csproj" />
     <ProjectReference Include="..\CalismaSalonu.DataAccess\CalismaSalonu.DataAccess.csproj" />
+    <ProjectReference Include="..\CalismaSalonu.Business\CalismaSalonu.Business.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.5" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.*">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
