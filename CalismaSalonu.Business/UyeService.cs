@@ -24,15 +24,30 @@ public class UyeService : BaseService<Uye>
 
     public List<UyeAbonelik> Abonelikleri(int uyeId) => _abonelikRepo.GetirUyeninAbonelikleri(uyeId);
 
+    /// <summary>Üyenin şu an geçerli olan ya da ileri tarihte başlayacak paketleri.</summary>
+    public List<UyeAbonelik> DevamEdenAbonelikler(int uyeId)
+    {
+        var simdi = DateTime.Now;
+        return _abonelikRepo.GetirUyeninAbonelikleri(uyeId)
+            .Where(a => a.GecerliMi(simdi) || a.BaslangicTarihi > simdi)
+            .ToList();
+    }
+
     /// <summary>
-    /// Üyeye paket satar. Süreli pakette mevcut paket bitmemişse yeni paket onun bitişinden başlar (uzatma).
+    /// Üyeye paket satar.
+    /// mevcutPaketiDegistir = true ise devam eden paketler şu an sona erdirilir ve yeni paket hemen başlar.
+    /// false ise süreli paket, mevcut süreli paketin bitişinden itibaren eklenir (uzatma).
     /// Ücretli paketlerde ödeme kaydı otomatik oluşturulur.
     /// </summary>
-    public UyeAbonelik PaketSat(int uyeId, int paketId, OdemeYontemi yontem)
+    public UyeAbonelik PaketSat(int uyeId, int paketId, OdemeYontemi yontem, bool mevcutPaketiDegistir = false)
     {
         var uye = Getir(uyeId);
         var paket = _paketRepo.GetirId(paketId) ?? throw new IsKuraliException("Paket bulunamadı.");
         var simdi = DateTime.Now;
+
+        if (mevcutPaketiDegistir)
+            MevcutPaketleriSonlandir(uyeId, simdi);
+
         var mevcutlar = _abonelikRepo.GetirUyeninAbonelikleri(uyeId);
         var baslangic = simdi;
 
@@ -74,6 +89,23 @@ public class UyeService : BaseService<Uye>
             });
         }
         return abonelik;
+    }
+
+    /// <summary>Devam eden paketleri şu an bitirir; henüz başlamamış olanları iptal eder.</summary>
+    private void MevcutPaketleriSonlandir(int uyeId, DateTime simdi)
+    {
+        foreach (var abonelik in DevamEdenAbonelikler(uyeId))
+        {
+            if (abonelik.BaslangicTarihi > simdi)
+            {
+                _abonelikRepo.Sil(abonelik.Id);
+            }
+            else
+            {
+                abonelik.BitisTarihi = simdi;
+                _abonelikRepo.Guncelle(abonelik);
+            }
+        }
     }
 
     protected override void Dogrula(Uye u, bool yeniKayit)

@@ -53,7 +53,7 @@ public class AnaForm : RibbonForm
         // ---- Üyeler ----
         var sayfaUye = Sayfa("Üyeler");
         Grup(sayfaUye, "Üye İşlemleri",
-            Buton("Üyeler", "svgimages/business objects/bo_customer.svg", (s, e) => Yakinda()),
+            Buton("Üyeler", "svgimages/business objects/bo_customer.svg", (s, e) => FormAc<UyelerForm>()),
             Buton("Rezervasyonlar", "svgimages/business objects/bo_appointment.svg", (s, e) => Yakinda()));
 
         // ---- Raporlar ----
