@@ -232,6 +232,7 @@ public class AsistanForm : XtraForm, IYenilenebilirForm
 
     private void Yaz(string kim, string metin)
     {
+        metin = metin.Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
         // Cevap gelene kadar sekme kapatılmış olabilir
         if (IsDisposed || memoSohbet.IsDisposed) return;
 

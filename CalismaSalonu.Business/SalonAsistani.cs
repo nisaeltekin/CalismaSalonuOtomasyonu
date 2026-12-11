@@ -32,6 +32,38 @@ public class SalonAsistani
         return Temizle(await _ai.GonderAsync(mesajlar, iptal: iptal));
     }
 
+    /// <summary>Dashboard verilerini yöneticiye başlıklar hâlinde yorumlar.</summary>
+    public async Task<string> DashboardYorumlaAsync(CancellationToken iptal = default)
+    {
+        var istatistik = new IstatistikService();
+        var gelir = istatistik.GunlukGelir(7);
+        var yogunluk = istatistik.SaatlikYogunluk(7).Where(k => k.Value > 0);
+
+        var ek = "Son 7 günün geliri:\n" +
+                 string.Join("\n", gelir.Select(g => $"- {g.Key:dd.MM dddd}: {g.Value:N0} TL")) +
+                 "\nSaatlere göre giriş sayısı (son 7 gün): " +
+                 string.Join(", ", yogunluk.Select(k => $"{k.Key:00}:00 = {k.Value}"));
+
+        const string talimat = """
+            Sen bir çalışma salonunun yöneticisine haftalık durum değerlendirmesi yapan bir analistsin.
+            Sadece verilen veriye dayan, sayı uydurma. Markdown kullanma, düz metin yaz.
+            Şu dört başlıkla yaz, her başlığın altında 1-3 cümle olsun:
+            Genel durum:
+            Gelir:
+            Yoğunluk:
+            Öneriler: (2-3 somut öneri; örneğin yoğun saatlerde ek personel, sakin saatlerde kampanya,
+            paketi bitecek üyelere hatırlatma)
+            """;
+
+        var cevap = await _ai.GonderAsync(new[]
+        {
+            new SohbetMesaji("system", talimat),
+            new SohbetMesaji("user", VeriOzetiOlustur() + "\n" + ek)
+        }, iptal: iptal);
+
+        return Temizle(cevap);
+    }
+
     /// <summary>Yapay zekaya gönderilen güncel salon özeti.</summary>
     public static string VeriOzetiOlustur()
     {

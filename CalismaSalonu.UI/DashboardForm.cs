@@ -48,6 +48,15 @@ public class DashboardForm : XtraForm, IYenilenebilirForm
 
         var btnYenile = new SimpleButton { Text = "Yenile", Size = new Size(100, 34), Margin = new Padding(0, 33, 12, 0) };
         btnYenile.Click += (s, e) => Yenile();
+        var btnAiYorum = ArayuzYardimci.AnaButon("Yapay zeka ile yorumla");
+        btnAiYorum.Size = new Size(190, 34);
+        btnAiYorum.Margin = new Padding(0, 33, 12, 0);
+        btnAiYorum.Click += (s, e) =>
+        {
+            using var form = new AiYorumForm("Dashboard yorumu",
+                () => new SalonAsistani(new OllamaServisi()).DashboardYorumlaAsync());
+            form.ShowDialog(this);
+        };
         lblGuncelleme.Margin = new Padding(0, 42, 0, 0);
         lblGuncelleme.Appearance.ForeColor = Color.Gray;
 
@@ -61,7 +70,7 @@ public class DashboardForm : XtraForm, IYenilenebilirForm
         kutular.Controls.AddRange(new Control[]
         {
             kutuDoluluk, kutuSalonda, kutuAbone, kutuBugun, kutuAy, kutuRezervasyon,
-            btnYenile, lblGuncelleme
+            btnAiYorum, btnYenile, lblGuncelleme
         });
 
         // Yerleşim: üstte kutular, ortada iki grafik yan yana, altta liste
