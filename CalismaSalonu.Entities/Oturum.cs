@@ -14,6 +14,12 @@ public class Oturum : BaseEntity
 
     public DateTime GirisZamani { get; set; } = DateTime.Now;
     public DateTime? CikisZamani { get; set; }
+
+    /// <summary>
+    /// Süreli paketle (günlük/haftalık/aylık) açılan oturumlarda masanın üyeye ayrıldığı son an.
+    /// Bu zaman gelince oturum otomatik kapanır. Saatlik pakette null'dır.
+    /// </summary>
+    public DateTime? PlanlananBitis { get; set; }
     public decimal Ucret { get; set; }
 
     public bool DevamEdiyorMu => CikisZamani is null;

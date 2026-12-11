@@ -8,6 +8,7 @@ public class RezervasyonService
     private readonly RezervasyonRepository _rezervasyonRepo = new();
     private readonly MasaRepository _masaRepo = new();
     private readonly UyeRepository _uyeRepo = new();
+    private readonly OturumRepository _oturumRepo = new();
 
     public List<Rezervasyon> Listele(DateTime baslangic, DateTime bitis) =>
         _rezervasyonRepo.GetirTarihAraliginda(baslangic, bitis);
@@ -23,6 +24,12 @@ public class RezervasyonService
 
         _ = _uyeRepo.GetirId(uyeId) ?? throw new IsKuraliException("Üye bulunamadı.");
         var masa = _masaRepo.GetirId(masaId) ?? throw new IsKuraliException("Masa bulunamadı.");
+
+        // Masa paketli bir üyeye ayrılmışsa, paket bitmeden rezervasyon yapılamaz
+        if (_oturumRepo.GetirMasaninAktifOturumu(masaId) is { PlanlananBitis: { } ayrilmaBitisi }
+            && baslangic < ayrilmaBitisi)
+            throw new IsKuraliException(
+                $"{masa.MasaNo} numaralı masa {ayrilmaBitisi:dd.MM.yyyy HH:mm} tarihine kadar paketli bir üyeye ayrılmış.");
 
         if (_rezervasyonRepo.GetirMasaninBekleyenleri(masaId).Any(r => r.CakisiyorMu(baslangic, bitis)))
             throw new RezervasyonCakismaException(masa.MasaNo, baslangic, bitis);

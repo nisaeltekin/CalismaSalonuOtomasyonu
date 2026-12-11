@@ -25,6 +25,7 @@ public class IstatistikService
 
     public DashboardOzeti Ozet()
     {
+        new OturumService().SuresiDolanlariKapat();
         var simdi = DateTime.Now;
         var bugun = DateTime.Today;
         var ayBasi = new DateTime(bugun.Year, bugun.Month, 1);

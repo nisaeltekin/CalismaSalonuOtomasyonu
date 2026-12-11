@@ -68,17 +68,39 @@ public class OturumAcForm : XtraForm
 
     private void GirisYap()
     {
-        bool basarili = Mesaj.Dene(() =>
+        if (slkUye.EditValue is not int uyeId)
         {
-            if (slkUye.EditValue is not int uyeId)
-                throw new IsKuraliException("Lütfen bir üye seçin.");
-            _oturumService.GirisYap(uyeId, _masa.Id);
-        });
+            Mesaj.Uyari("Lütfen bir üye seçin.");
+            return;
+        }
 
-        if (basarili)
+        try
         {
+            var oturum = _oturumService.GirisYap(uyeId, _masa.Id);
+
+            Mesaj.Bilgi(oturum.PlanlananBitis is { } bitis
+                ? $"Masa {_masa.MasaNo}, {bitis:dd.MM.yyyy dddd} saat {bitis:HH:mm}'e kadar bu üyeye ayrıldı."
+                : $"Masa {_masa.MasaNo} için giriş yapıldı. Saatlik ücret çıkışta hesaplanacak.");
+
             DialogResult = DialogResult.OK;
             Close();
+        }
+        catch (GecerliAbonelikYokException ex)
+        {
+            // Paketi yoksa: paket sat, sonra girişi otomatik tekrarla
+            if (!Mesaj.Onay(ex.Message + "\n\nŞimdi paket satmak ister misiniz?")) return;
+
+            using var paketFormu = new PaketSatisForm(uyeId, slkUye.Text);
+            if (paketFormu.ShowDialog(this) == DialogResult.OK)
+                GirisYap();
+        }
+        catch (Exception ex) when (ex is IsKuraliException or ArgumentException)
+        {
+            Mesaj.Uyari(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata("Beklenmeyen bir hata oluştu:\n\n" + (ex.InnerException?.Message ?? ex.Message));
         }
     }
 }

@@ -308,8 +308,10 @@ public class MasaOgesi : CizimOgesi
 
         satirlar.Add(Durum switch
         {
+            MasaDurumu.Dolu when AktifOturum!.PlanlananBitis is { } bitis =>
+                $"Dolu: {AktifOturum.Uye.AdSoyad}  •  {bitis:dd.MM dddd HH:mm}'e kadar ayrıldı",
             MasaDurumu.Dolu =>
-                $"Dolu: {AktifOturum!.Uye.AdSoyad}  •  {(int)AktifOturum.Sure.TotalHours:00}:{AktifOturum.Sure.Minutes:00}",
+                $"Dolu: {AktifOturum!.Uye.AdSoyad}  •  {(int)AktifOturum.Sure.TotalHours:00}:{AktifOturum.Sure.Minutes:00} (saatlik)",
             MasaDurumu.Rezerve =>
                 $"Rezerve: {YaklasanRezervasyon!.BaslangicZamani:HH:mm} - {YaklasanRezervasyon.BitisZamani:HH:mm}",
             _ => "Boş"

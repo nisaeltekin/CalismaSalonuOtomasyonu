@@ -12,6 +12,7 @@ public class SalonPlaniForm : XtraForm, IYenilenebilirForm
     private readonly SalonService _salonService = new();
     private readonly MasaService _masaService = new();
     private readonly RezervasyonService _rezervasyonService = new();
+    private readonly OturumService _oturumService = new();
 
     private readonly LookUpEdit lkpSalon = new() { Width = 240 };
     private readonly LabelControl lblOzet = new();
@@ -113,6 +114,7 @@ public class SalonPlaniForm : XtraForm, IYenilenebilirForm
 
         Mesaj.Dene(() =>
         {
+            _oturumService.SuresiDolanlariKapat();   // paketi biten masalar yeşile döner
             var simdi = DateTime.Now;
             var birSaatSonra = simdi.AddHours(1);
             var masalar = _masaService.SalonMasalari(salonId);

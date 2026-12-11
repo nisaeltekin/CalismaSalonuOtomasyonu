@@ -14,7 +14,28 @@ public class OturumService
     private readonly RezervasyonRepository _rezervasyonRepo = new();
     private readonly OdemeRepository _odemeRepo = new();
 
-    public List<Oturum> AktifOturumlar() => _oturumRepo.GetirAktifOturumlar();
+    /// <summary>
+    /// Paket süresi dolan oturumları kapatır (masa otomatik boşalır).
+    /// Ekranlar her yenilendiğinde çağrılır.
+    /// </summary>
+    public int SuresiDolanlariKapat()
+    {
+        var simdi = DateTime.Now;
+        var dolanlar = _oturumRepo.Bul(o => o.Aktif && o.CikisZamani == null
+                                         && o.PlanlananBitis != null && o.PlanlananBitis <= simdi);
+        foreach (var oturum in dolanlar)
+        {
+            oturum.Kapat(oturum.PlanlananBitis!.Value, 0m);   // ücret paketle peşin alınmıştı
+            _oturumRepo.Guncelle(oturum);
+        }
+        return dolanlar.Count;
+    }
+
+    public List<Oturum> AktifOturumlar()
+    {
+        SuresiDolanlariKapat();
+        return _oturumRepo.GetirAktifOturumlar();
+    }
 
     public Oturum Getir(int oturumId) =>
         _oturumRepo.GetirDetayli(oturumId) ?? throw new IsKuraliException("Oturum bulunamadı.");
@@ -50,12 +71,29 @@ public class OturumService
 
         var abonelik = uye.GecerliAbonelik(simdi) ?? throw new GecerliAbonelikYokException(uye.AdSoyad);
 
+        // Süreli pakette masa, üyenin (art arda alınmış) süreli paketleri bitene kadar ona ayrılır
+        DateTime? planlananBitis = null;
+        if (abonelik.BitisTarihi is not null)
+        {
+            planlananBitis = uye.Abonelikler
+                .Where(a => a.Aktif && a.BitisTarihi > simdi)
+                .Max(a => a.BitisTarihi);
+
+            var cakisan = _rezervasyonRepo.GetirMasaninBekleyenleri(masaId)
+                .FirstOrDefault(r => r.UyeId != uyeId && r.CakisiyorMu(simdi, planlananBitis!.Value));
+            if (cakisan is not null)
+                throw new IsKuraliException(
+                    $"{masa.MasaNo} numaralı masa {cakisan.BaslangicZamani:dd.MM.yyyy HH:mm} için başka bir üye adına rezerve. " +
+                    "Paket süresince bu masa verilemez, başka bir masa seçin.");
+        }
+
         var oturum = new Oturum
         {
             UyeId = uyeId,
             MasaId = masaId,
             UyeAbonelikId = abonelik.Id,
-            GirisZamani = simdi
+            GirisZamani = simdi,
+            PlanlananBitis = planlananBitis
         };
         _oturumRepo.Ekle(oturum);
 

@@ -52,7 +52,7 @@ public class AnaForm : RibbonForm
             Buton("Salon Planı", "svgimages/business objects/bo_dashboard.svg", (s, e) => FormAc<SalonPlaniForm>()),
             Buton("Aktif Oturumlar", "svgimages/business objects/bo_scheduler.svg", (s, e) => FormAc<AktifOturumlarForm>()));
         Grup(sayfaSalon, "Genel Bakış",
-            Buton("Dashboard", "svgimages/dashboards/chart.svg", (s, e) => Yakinda()));
+                        Buton("Dashboard", "svgimages/dashboards/chart.svg", (s, e) => FormAc<DashboardForm>()));
 
         // ---- Üyeler ----
         var sayfaUye = Sayfa("Üyeler");

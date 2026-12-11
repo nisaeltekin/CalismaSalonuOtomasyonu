@@ -93,7 +93,7 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
                     o.Masa.Salon.Ad,
                     o.Uye.AdSoyad,
                     o.GirisZamani,
-                    SureMetni(o.Sure),
+                    o.PlanlananBitis is { } bitis ? $"{bitis:dd.MM HH:mm}'e kadar" : SureMetni(o.Sure),
                     o.UyeAbonelik?.Paket.Ad ?? "-",
                     _oturumService.TahminiUcret(o)))
                 .ToList();

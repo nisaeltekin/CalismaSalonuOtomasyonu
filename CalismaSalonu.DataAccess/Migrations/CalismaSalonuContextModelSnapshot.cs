@@ -3944,6 +3944,9 @@ namespace CalismaSalonu.DataAccess.Migrations
                     b.Property<DateTime>("OlusturmaTarihi")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("PlanlananBitis")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal>("Ucret")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
