@@ -69,7 +69,7 @@ public class AnaForm : RibbonForm
         // ---- Yapay Zeka ----
         var sayfaAI = Sayfa("Asistan");
         Grup(sayfaAI, "Yapay Zeka",
-            Buton("Salon Asistanı", "svgimages/business objects/bo_lead.svg", (s, e) => Yakinda()));
+            Buton("Salon Asistanı", "svgimages/business objects/bo_lead.svg", (s, e) => FormAc<AsistanForm>()));
 
         // ---- Yönetim (sadece yönetici görür) ----
         var sayfaYonetim = Sayfa("Yönetim");
