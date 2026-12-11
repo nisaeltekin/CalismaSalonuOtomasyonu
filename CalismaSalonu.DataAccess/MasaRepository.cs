@@ -19,13 +19,12 @@ public class MasaRepository : GenericRepository<Masa>
             .ToList();
     }
 
-    public List<Masa> GetirTumuSalonlariyla()
+    public List<Masa> GetirTumuSalonlariyla(bool sadeceAktifler = true)
     {
         using var ctx = YeniContext();
-        return ctx.Masalar.AsNoTracking()
-            .Where(m => m.Aktif)
-            .Include(m => m.Salon)
-            .OrderBy(m => m.SalonId).ThenBy(m => m.MasaNo)
-            .ToList();
+        IQueryable<Masa> sorgu = ctx.Masalar.AsNoTracking().Include(m => m.Salon);
+        if (sadeceAktifler)
+            sorgu = sorgu.Where(m => m.Aktif);
+        return sorgu.OrderBy(m => m.Id).ToList();
     }
 }

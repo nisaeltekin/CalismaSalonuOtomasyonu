@@ -74,9 +74,9 @@ public class AnaForm : RibbonForm
         // ---- Yönetim (sadece yönetici görür) ----
         var sayfaYonetim = Sayfa("Yönetim");
         Grup(sayfaYonetim, "Tanımlar",
-            Buton("Paketler", "svgimages/business objects/bo_product.svg", (s, e) => Yakinda()),
-            Buton("Salon ve Masalar", "svgimages/business objects/bo_department.svg", (s, e) => Yakinda()),
-            Buton("Personel", "svgimages/business objects/bo_employee.svg", (s, e) => Yakinda()));
+            Buton("Paketler", "svgimages/business objects/bo_product.svg", (s, e) => FormAc<PaketlerForm>()),
+            Buton("Salon ve Masalar", "svgimages/business objects/bo_department.svg", (s, e) => FormAc<MasalarForm>()),
+            Buton("Personel", "svgimages/business objects/bo_employee.svg", (s, e) => FormAc<PersonelForm>()));
         sayfaYonetim.Visible = AktifKullanici.YoneticiMi;
 
         // ---- Oturum kapat ----

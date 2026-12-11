@@ -17,7 +17,16 @@ public class MasaService : BaseService<Masa>
 
     public List<Masa> SalonMasalari(int salonId) => _masaRepo.GetirSalonMasalari(salonId);
 
-    public List<Masa> TumMasalar() => _masaRepo.GetirTumuSalonlariyla();
+    public List<Masa> TumMasalar(bool sadeceAktifler = true) => _masaRepo.GetirTumuSalonlariyla(sadeceAktifler);
+
+    /// <summary>Kullanım dışı bırakılmış masayı tekrar kullanıma açar.</summary>
+    public void KullanimaAc(int masaId)
+    {
+        AktifKullanici.YoneticiKontrol();
+        var masa = Getir(masaId);
+        masa.Aktif = true;
+        Repository.Guncelle(masa);
+    }
 
     public override void Ekle(Masa masa)
     {
