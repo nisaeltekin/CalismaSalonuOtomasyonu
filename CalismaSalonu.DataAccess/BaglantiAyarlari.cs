@@ -3,17 +3,26 @@
 namespace CalismaSalonu.DataAccess;
 
 /// <summary>
-/// Bağlantı dizesini appsettings.json dosyasından okur.
-/// Bağlantı dizesi koda gömülmez ve repoya yüklenmez (föy kuralı).
+/// Uygulama ayarlarını appsettings.json dosyasından okur.
+/// Bağlantı dizesi ve ortam ayarları koda gömülmez ve repoya yüklenmez (föy kuralı).
 /// </summary>
 public static class BaglantiAyarlari
 {
     private const string DosyaAdi = "appsettings.json";
+    private static IConfigurationRoot? _config;
     private static string? _baglantiDizesi;
 
-    public static string BaglantiDizesi => _baglantiDizesi ??= Oku();
+    public static string BaglantiDizesi => _baglantiDizesi ??=
+        Config.GetConnectionString("CalismaSalonu")
+        ?? throw new InvalidOperationException(
+            "appsettings.json içinde 'ConnectionStrings:CalismaSalonu' tanımlı değil.");
 
-    private static string Oku()
+    /// <summary>Bir ayarı okur (örn. "Ollama:Model"). Tanımlı değilse null döner.</summary>
+    public static string? Ayar(string anahtar) => Config[anahtar];
+
+    private static IConfigurationRoot Config => _config ??= Yukle();
+
+    private static IConfigurationRoot Yukle()
     {
         // Çalışma anında: programın klasörü (bin)
         // Tasarım anında (dotnet ef komutları): proje klasörü
@@ -28,13 +37,9 @@ public static class BaglantiAyarlari
                 "appsettings.json bulunamadı. CalismaSalonu.UI klasöründeki appsettings.example.json " +
                 "dosyasını kopyalayıp adını appsettings.json yapın.");
 
-        var config = new ConfigurationBuilder()
+        return new ConfigurationBuilder()
             .SetBasePath(klasor)
             .AddJsonFile(DosyaAdi, optional: false)
             .Build();
-
-        return config.GetConnectionString("CalismaSalonu")
-            ?? throw new InvalidOperationException(
-                "appsettings.json içinde 'ConnectionStrings:CalismaSalonu' tanımlı değil.");
     }
 }

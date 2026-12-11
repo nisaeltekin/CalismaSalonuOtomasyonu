@@ -1,6 +1,7 @@
 ﻿using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using CalismaSalonu.DataAccess;
 
 namespace CalismaSalonu.Business;
 
@@ -25,7 +26,13 @@ public class OllamaServisi : IYapayZekaServisi
     private readonly string _model;
     private readonly string _adres;
 
-    public OllamaServisi(string model = "gemma4:e4b", string adres = "http://localhost:11434")
+    /// <summary>Model ve adresi appsettings.json'dan okur; tanımlı değilse varsayılanları kullanır.</summary>
+    public OllamaServisi()
+        : this(BaglantiAyarlari.Ayar("Ollama:Model") ?? "gemma4:e4b",
+               BaglantiAyarlari.Ayar("Ollama:Adres") ?? "http://localhost:11434")
+    { }
+
+    public OllamaServisi(string model, string adres)
     {
         _model = model;
         _adres = adres.TrimEnd('/');
