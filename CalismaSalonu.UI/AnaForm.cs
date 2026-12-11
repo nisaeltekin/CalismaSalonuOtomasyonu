@@ -5,6 +5,7 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraBars.Docking2010.Views.Tabbed;
 using DevExpress.XtraBars.Ribbon;
+using CalismaSalonu.DataAccess;
 
 namespace CalismaSalonu.UI;
 
@@ -77,6 +78,9 @@ public class AnaForm : RibbonForm
             Buton("Paketler", "svgimages/business objects/bo_product.svg", (s, e) => FormAc<PaketlerForm>()),
             Buton("Salon ve Masalar", "svgimages/business objects/bo_department.svg", (s, e) => FormAc<MasalarForm>()),
             Buton("Personel", "svgimages/business objects/bo_employee.svg", (s, e) => FormAc<PersonelForm>()));
+        Grup(sayfaYonetim, "Örnek Veri",
+    Buton("Örnek Veri Oluştur", "svgimages/actions/add.svg", (s, e) => OrnekVeriOlustur()),
+    Buton("Örnek Veriyi Sil", "svgimages/actions/trash.svg", (s, e) => OrnekVeriSil()));
         sayfaYonetim.Visible = AktifKullanici.YoneticiMi;
 
         // ---- Oturum kapat ----
@@ -148,7 +152,45 @@ public class AnaForm : RibbonForm
         form.Show();
     }
 
-    private static void Yakinda() => Mesaj.Bilgi("Bu ekran bir sonraki adımda eklenecek.");
+    private void OrnekVeriOlustur()
+    {
+        if (!Mesaj.Onay($"Son {OrnekVeriService.GunSayisi} güne ait {OrnekVeriService.UyeSayisi} örnek üye; " +
+                        "oturum, ödeme ve rezervasyonlarıyla birlikte oluşturulacak.\n\nDevam edilsin mi?"))
+            return;
+
+        OrnekVeriSonucu? sonuc = null;
+        Cursor = Cursors.WaitCursor;
+        try { Mesaj.Dene(() => sonuc = new OrnekVeriService().Olustur()); }
+        finally { Cursor = Cursors.Default; }
+        if (sonuc is null) return;
+
+        AcikEkranlariYenile();
+        Mesaj.Bilgi($"Örnek veri oluşturuldu:\n\n" +
+                    $"• {sonuc.UyeSayisi} üye\n" +
+                    $"• {sonuc.OturumSayisi} oturum\n" +
+                    $"• {sonuc.OdemeSayisi} ödeme (toplam {sonuc.ToplamGelir:c0})\n" +
+                    $"• {sonuc.RezervasyonSayisi} rezervasyon");
+    }
+
+    private void OrnekVeriSil()
+    {
+        if (!Mesaj.Onay("Notunda \"Örnek veri\" yazan bütün üyeler; oturum, ödeme, paket ve rezervasyonlarıyla " +
+                        "birlikte kalıcı olarak silinecek. Elle eklediğiniz kayıtlar etkilenmez.\n\nDevam edilsin mi?"))
+            return;
+
+        int silinen = 0;
+        if (Mesaj.Dene(() => silinen = new OrnekVeriService().Sil()))
+        {
+            AcikEkranlariYenile();
+            Mesaj.Bilgi($"{silinen} örnek üye ve bağlı kayıtları silindi.");
+        }
+    }
+
+    private void AcikEkranlariYenile()
+    {
+        foreach (var form in MdiChildren.OfType<IYenilenebilirForm>())
+            form.Yenile();
+    }
 
     private void OturumuKapat()
     {
