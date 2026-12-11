@@ -63,8 +63,8 @@ public class AnaForm : RibbonForm
         // ---- Raporlar ----
         var sayfaRapor = Sayfa("Raporlar");
         Grup(sayfaRapor, "Raporlar",
-            Buton("Ödemeler", "svgimages/business objects/bo_sale.svg", (s, e) => Yakinda()),
-            Buton("Raporlar", "svgimages/business objects/bo_report.svg", (s, e) => Yakinda()));
+            Buton("Ödemeler", "svgimages/business objects/bo_sale.svg", (s, e) => FormAc<OdemelerForm>()),
+            Buton("Raporlar", "svgimages/business objects/bo_report.svg", (s, e) => FormAc<RaporlarForm>()));
 
         // ---- Yapay Zeka ----
         var sayfaAI = Sayfa("Asistan");

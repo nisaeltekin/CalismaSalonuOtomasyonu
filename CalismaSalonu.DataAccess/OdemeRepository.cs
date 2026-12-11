@@ -12,6 +12,7 @@ public class OdemeRepository : GenericRepository<Odeme>
             .Where(o => o.Aktif && o.OdemeTarihi >= baslangic && o.OdemeTarihi < bitis)
             .Include(o => o.Uye)
             .Include(o => o.Personel)
+            .Include(o => o.UyeAbonelik).ThenInclude(a => a!.Paket)
             .OrderByDescending(o => o.OdemeTarihi)
             .ToList();
     }
