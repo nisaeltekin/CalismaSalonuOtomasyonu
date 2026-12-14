@@ -15,6 +15,8 @@ public static class ArayuzYardimci
         form.MinimizeBox = false;
         form.StartPosition = FormStartPosition.CenterParent;
         form.ClientSize = new Size(genislik, yukseklik);
+        if (form is XtraForm xtra)
+            xtra.IconOptions.SvgImage = Ikonlar.Logo;
     }
 
     /// <summary>Alt kısımda sağa yaslı buton paneli. İlk verilen buton en sağda durur.</summary>
@@ -63,9 +65,9 @@ public static class ArayuzYardimci
     }
 
     /// <summary>İkonlu ve yazılı buton (Yeni Üye, Yeni Rezervasyon gibi ana işlemler için).</summary>
-    public static SimpleButton MetinliButon(string metin, SvgImage ikon, Action islem, int genislik = 130)
+    public static SimpleButton MetinliButon(string metin, SvgImage ikon, Action islem, int genislik = 130, string? ipucu = null)
     {
-        var b = new SimpleButton { Text = metin, Size = new Size(genislik, 34), Margin = new Padding(0, 0, 8, 0) };
+        var b = new SimpleButton { Text = metin, Size = new Size(genislik, 34), Margin = new Padding(0, 0, 8, 0), ToolTip = ipucu };
         b.ImageOptions.SvgImage = ikon;
         b.ImageOptions.SvgImageSize = new Size(18, 18);
         b.Click += (s, e) => islem();

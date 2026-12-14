@@ -38,6 +38,10 @@ public static class Ikonlar
     public static SvgImage KullanimaAc => Getir(nameof(KullanimaAc), """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#2E8B57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3l5-6"/></g></svg>""");
     public static SvgImage OrnekMetin => Getir(nameof(OrnekMetin), """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#7B5EA7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></g></svg>""");
 
+    /// <summary>Odak logosu: mavi zemin üzerinde hedef halkası.</summary>
+    public static SvgImage Logo => Getir(nameof(Logo), """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90"><rect width="90" height="90" rx="20" fill="#2F6DB5"/><circle cx="45" cy="45" r="28" fill="none" stroke="#FFFFFF" stroke-width="7"/><circle cx="45" cy="45" r="14" fill="none" stroke="#B5D4F4" stroke-width="7"/><circle cx="45" cy="45" r="5" fill="#FAC775"/></svg>""");
+    public static SvgImage Bilgi => Getir(nameof(Bilgi), """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#5F6B7A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></g></svg>""");
+
     private static SvgImage Getir(string ad, string svg)
     {
         if (!Onbellek.TryGetValue(ad, out var ikon))

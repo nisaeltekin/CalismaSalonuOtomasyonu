@@ -1,4 +1,4 @@
-using DevExpress.LookAndFeel;
+﻿using CalismaSalonu.Business;
 using DevExpress.XtraEditors;
 
 namespace CalismaSalonu.UI;
@@ -15,9 +15,22 @@ internal static class Program
 
         ApplicationConfiguration.Initialize();
 
-        // DevExpress görünüm ayarları
+        // DevExpress görünüm ayarları (son seçilen tema hatırlanır)
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.75f);
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        TemaAyarlari.Yukle();
+
+        // Açılış ekranı: bu sırada veritabanı bağlantısı hazırlanır
+        try
+        {
+            AcilisEkrani.Calistir("Veritabanına bağlanılıyor...", () => new SalonService().Listele());
+        }
+        catch (Exception ex)
+        {
+            Mesaj.Hata("Veritabanına bağlanılamadı. SQL Server LocalDB'nin kurulu olduğundan ve " +
+                       "appsettings.json dosyasındaki bağlantı dizesinin doğru olduğundan emin olun.\n\n" +
+                       (ex.InnerException?.Message ?? ex.Message));
+            return;
+        }
 
         using var giris = new GirisForm();
         if (giris.ShowDialog() == DialogResult.OK)

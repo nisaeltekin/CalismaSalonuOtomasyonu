@@ -30,6 +30,10 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>odak.ico</ApplicationIcon>
+    <AssemblyTitle>Odak</AssemblyTitle>
+    <Product>Odak - Çalışma Salonu Yönetimi</Product>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
 </Project>
