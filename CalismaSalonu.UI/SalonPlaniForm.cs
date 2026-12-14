@@ -31,8 +31,9 @@ public class SalonPlaniForm : XtraForm, IYenilenebilirForm
         lkpSalon.Margin = new Padding(0, 2, 8, 0);
         lkpSalon.EditValueChanged += (s, e) => Ciz();
 
-        var btnYenile = new SimpleButton { Text = "Yenile", Size = new Size(100, 28) };
-        btnYenile.Click += (s, e) => Ciz();
+        var btnYenile = ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Ciz);
+        btnYenile.Size = new Size(32, 28);
+        btnYenile.Margin = new Padding(0, 1, 0, 0);
 
         lblOzet.Appearance.Font = new Font("Segoe UI Semibold", 10f);
         lblOzet.Margin = new Padding(24, 6, 0, 0);
@@ -51,7 +52,7 @@ public class SalonPlaniForm : XtraForm, IYenilenebilirForm
             Lejant("Boş", MasaOgesi.BosRenk),
             Lejant("Dolu", MasaOgesi.DoluRenk),
             Lejant("Rezerve (1 saat içinde)", MasaOgesi.RezerveRenk),
-                        GunIciLejant(),
+            GunIciLejant(),
             lblOzet
         });
 

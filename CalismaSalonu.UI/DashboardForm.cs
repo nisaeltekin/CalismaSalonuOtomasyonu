@@ -46,10 +46,12 @@ public class DashboardForm : XtraForm, IYenilenebilirForm
         gridViewBitecek.ViewCaption = "Paketi 3 gün içinde bitecek üyeler";
         gridViewBitecek.OptionsSelection.EnableAppearanceFocusedCell = false;
 
-        var btnYenile = new SimpleButton { Text = "Yenile", Size = new Size(100, 34), Margin = new Padding(0, 33, 12, 0) };
-        btnYenile.Click += (s, e) => Yenile();
+        var btnYenile = ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile);
+        btnYenile.Margin = new Padding(0, 33, 12, 0);
         var btnAiYorum = ArayuzYardimci.AnaButon("Yapay zeka ile yorumla");
-        btnAiYorum.Size = new Size(190, 34);
+        btnAiYorum.ImageOptions.SvgImage = Ikonlar.Asistan;
+        btnAiYorum.ImageOptions.SvgImageSize = new Size(18, 18);
+        btnAiYorum.Size = new Size(210, 34);
         btnAiYorum.Margin = new Padding(0, 33, 12, 0);
         btnAiYorum.Click += (s, e) =>
         {

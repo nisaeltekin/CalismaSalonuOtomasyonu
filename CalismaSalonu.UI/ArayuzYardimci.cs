@@ -1,4 +1,5 @@
 ﻿using DevExpress.Utils;
+using DevExpress.Utils.Svg;
 using DevExpress.XtraEditors;
 
 namespace CalismaSalonu.UI;
@@ -42,5 +43,74 @@ public static class ArayuzYardimci
         var buton = new SimpleButton { Text = metin };
         buton.Appearance.Font = new Font(AppearanceObject.DefaultFont, FontStyle.Bold);
         return buton;
+    }
+
+    /// <summary>Sadece ikondan oluşan kare buton; fareyle üzerine gelince ipucu gösterir.</summary>
+    public static SimpleButton IkonButon(SvgImage ikon, string ipucu, Action islem)
+    {
+        var b = new SimpleButton
+        {
+            Size = new Size(36, 34),
+            Margin = new Padding(6, 0, 0, 0),
+            ToolTip = ipucu,
+            PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light
+        };
+        b.ImageOptions.SvgImage = ikon;
+        b.ImageOptions.SvgImageSize = new Size(20, 20);
+        b.ImageOptions.Location = ImageLocation.MiddleCenter;
+        b.Click += (s, e) => islem();
+        return b;
+    }
+
+    /// <summary>İkonlu ve yazılı buton (Yeni Üye, Yeni Rezervasyon gibi ana işlemler için).</summary>
+    public static SimpleButton MetinliButon(string metin, SvgImage ikon, Action islem, int genislik = 130)
+    {
+        var b = new SimpleButton { Text = metin, Size = new Size(genislik, 34), Margin = new Padding(0, 0, 8, 0) };
+        b.ImageOptions.SvgImage = ikon;
+        b.ImageOptions.SvgImageSize = new Size(18, 18);
+        b.Click += (s, e) => islem();
+        return b;
+    }
+}
+
+/// <summary>
+/// Ekranların üstündeki araç çubuğu: soldaki alan ana işlemler ve filtreler için,
+/// sağdaki alan yenile / Excel / yazdır gibi ikon butonları için.
+/// </summary>
+public class AracPaneli : Panel
+{
+    public FlowLayoutPanel Sol { get; } = new()
+    {
+        Dock = DockStyle.Fill,
+        WrapContents = false,
+        BackColor = Color.Transparent
+    };
+
+    public FlowLayoutPanel Sag { get; } = new()
+    {
+        Dock = DockStyle.Right,
+        AutoSize = true,
+        AutoSizeMode = AutoSizeMode.GrowAndShrink,
+        FlowDirection = FlowDirection.RightToLeft,
+        WrapContents = false,
+        BackColor = Color.Transparent
+    };
+
+    public AracPaneli()
+    {
+        Dock = DockStyle.Top;
+        Height = 52;
+        Padding = new Padding(8, 8, 8, 0);
+        BackColor = Color.Transparent;
+        Controls.Add(Sol);
+        Controls.Add(Sag);
+        Sol.BringToFront();   // Fill en son yerleşsin
+    }
+
+    /// <summary>Sağ tarafa ikon butonları ekler. Verilen sırayla soldan sağa dizilir.</summary>
+    public void SagaEkle(params Control[] kontroller)
+    {
+        foreach (var k in Enumerable.Reverse(kontroller))
+            Sag.Controls.Add(k);
     }
 }

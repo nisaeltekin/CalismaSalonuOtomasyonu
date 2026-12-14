@@ -5,6 +5,7 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraBars.Docking2010.Views.Tabbed;
 using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors;
 using CalismaSalonu.DataAccess;
 
 namespace CalismaSalonu.UI;
@@ -35,11 +36,11 @@ public class AnaForm : RibbonForm
 
         // Açılan ekranlar sekme (tab) olarak görünür
         documentManager.MdiParent = this;
-        documentManager.View = new TabbedView();
+        documentManager.View = SekmeGorunumu();
 
         RibbonOlustur();
         DurumCubugunuOlustur();
-        Shown += (s, e) => FormAc<SalonPlaniForm>();
+        Shown += (s, e) => FormAc<SalonPlaniForm>(Ikonlar.SalonPlani);
 
         // Sekmeler arasında geçiş yapılınca açılan ekran verilerini yeniler
         MdiChildActivate += (s, e) => (ActiveMdiChild as IYenilenebilirForm)?.Yenile();
@@ -50,42 +51,42 @@ public class AnaForm : RibbonForm
         // ---- Salon ----
         var sayfaSalon = Sayfa("Salon");
         Grup(sayfaSalon, "Salon",
-            Buton("Salon Planı", "svgimages/business objects/bo_dashboard.svg", (s, e) => FormAc<SalonPlaniForm>()),
-            Buton("Aktif Oturumlar", "svgimages/business objects/bo_scheduler.svg", (s, e) => FormAc<AktifOturumlarForm>()));
+            Buton("Salon Planı", Ikonlar.SalonPlani, (s, e) => FormAc<SalonPlaniForm>(Ikonlar.SalonPlani)),
+            Buton("Aktif Oturumlar", Ikonlar.AktifOturumlar, (s, e) => FormAc<AktifOturumlarForm>(Ikonlar.AktifOturumlar)));
         Grup(sayfaSalon, "Genel Bakış",
-                        Buton("Dashboard", "svgimages/dashboards/chart.svg", (s, e) => FormAc<DashboardForm>()));
+            Buton("Dashboard", Ikonlar.Dashboard, (s, e) => FormAc<DashboardForm>(Ikonlar.Dashboard)));
 
         // ---- Üyeler ----
         var sayfaUye = Sayfa("Üyeler");
         Grup(sayfaUye, "Üye İşlemleri",
-            Buton("Üyeler", "svgimages/business objects/bo_customer.svg", (s, e) => FormAc<UyelerForm>()),
-            Buton("Rezervasyonlar", "svgimages/business objects/bo_appointment.svg", (s, e) => FormAc<RezervasyonlarForm>()));
+            Buton("Üyeler", Ikonlar.Uyeler, (s, e) => FormAc<UyelerForm>(Ikonlar.Uyeler)),
+            Buton("Rezervasyonlar", Ikonlar.Rezervasyonlar, (s, e) => FormAc<RezervasyonlarForm>(Ikonlar.Rezervasyonlar)));
 
         // ---- Raporlar ----
         var sayfaRapor = Sayfa("Raporlar");
         Grup(sayfaRapor, "Raporlar",
-            Buton("Ödemeler", "svgimages/business objects/bo_sale.svg", (s, e) => FormAc<OdemelerForm>()),
-            Buton("Raporlar", "svgimages/business objects/bo_report.svg", (s, e) => FormAc<RaporlarForm>()));
+            Buton("Ödemeler", Ikonlar.Odemeler, (s, e) => FormAc<OdemelerForm>(Ikonlar.Odemeler)),
+            Buton("Raporlar", Ikonlar.Raporlar, (s, e) => FormAc<RaporlarForm>(Ikonlar.Raporlar)));
 
         // ---- Yapay Zeka ----
         var sayfaAI = Sayfa("Asistan");
         Grup(sayfaAI, "Yapay Zeka",
-            Buton("Salon Asistanı", "svgimages/business objects/bo_lead.svg", (s, e) => FormAc<AsistanForm>()));
+            Buton("Salon Asistanı", Ikonlar.Asistan, (s, e) => FormAc<AsistanForm>(Ikonlar.Asistan)));
 
         // ---- Yönetim (sadece yönetici görür) ----
         var sayfaYonetim = Sayfa("Yönetim");
         Grup(sayfaYonetim, "Tanımlar",
-            Buton("Paketler", "svgimages/business objects/bo_product.svg", (s, e) => FormAc<PaketlerForm>()),
-            Buton("Salon ve Masalar", "svgimages/business objects/bo_department.svg", (s, e) => FormAc<MasalarForm>()),
-            Buton("Personel", "svgimages/business objects/bo_employee.svg", (s, e) => FormAc<PersonelForm>()));
+            Buton("Paketler", Ikonlar.Paket, (s, e) => FormAc<PaketlerForm>(Ikonlar.Paket)),
+            Buton("Salon ve Masalar", Ikonlar.Masa, (s, e) => FormAc<MasalarForm>(Ikonlar.Masa)),
+            Buton("Personel", Ikonlar.Personel, (s, e) => FormAc<PersonelForm>(Ikonlar.Personel)));
         Grup(sayfaYonetim, "Örnek Veri",
-    Buton("Örnek Veri Oluştur", "svgimages/actions/add.svg", (s, e) => OrnekVeriOlustur()),
-    Buton("Örnek Veriyi Sil", "svgimages/actions/trash.svg", (s, e) => OrnekVeriSil()));
+            Buton("Örnek Veri Oluştur", Ikonlar.VeriEkle, (s, e) => OrnekVeriOlustur()),
+            Buton("Örnek Veriyi Sil", Ikonlar.VeriSil, (s, e) => OrnekVeriSil()));
         sayfaYonetim.Visible = AktifKullanici.YoneticiMi;
 
         // ---- Oturum kapat ----
         Grup(sayfaSalon, "Hesap",
-            Buton("Oturumu Kapat", "svgimages/actions/close.svg", (s, e) => OturumuKapat()));
+            Buton("Oturumu Kapat", Ikonlar.Cikis, (s, e) => OturumuKapat()));
     }
 
     private void DurumCubugunuOlustur()
@@ -119,28 +120,43 @@ public class AnaForm : RibbonForm
         sayfa.Groups.Add(grup);
     }
 
-    private BarButtonItem Buton(string baslik, string svgYolu, ItemClickEventHandler tiklaninca)
+    private BarButtonItem Buton(string baslik, SvgImage ikon, ItemClickEventHandler tiklaninca)
     {
         var buton = new BarButtonItem(ribbon.Manager, baslik)
         {
             RibbonStyle = RibbonItemStyles.Large
         };
-        buton.ImageOptions.SvgImage = SvgGetir(svgYolu);
+        buton.ImageOptions.SvgImage = ikon;
+        buton.ImageOptions.SvgImageSize = new Size(32, 32);
         buton.ItemClick += tiklaninca;
         return buton;
     }
 
-    /// <summary>DevExpress'in hazır ikon kütüphanesinden SVG ikon getirir; bulunamazsa ikonsuz devam eder.</summary>
-    private static SvgImage? SvgGetir(string yol)
+    /// <summary>
+    /// Açılan ekranların sekmeleri: araç çubuğundaki butonlarla karışmasın diye
+    /// sekmeler hafif mavi zeminli, seçili sekme beyaz ve kalın yazılı görünür.
+    /// </summary>
+    private static TabbedView SekmeGorunumu()
     {
-        try { return DevExpress.Images.ImageResourceCache.Default.GetSvgImage(yol); }
-        catch { return null; }
+        var gorunum = new TabbedView();
+        var sekme = gorunum.AppearancePage;
+
+        sekme.Header.BackColor = Color.FromArgb(228, 236, 246);
+        sekme.Header.ForeColor = Color.FromArgb(70, 80, 95);
+
+        sekme.HeaderHotTracked.BackColor = Color.FromArgb(210, 224, 242);
+        sekme.HeaderHotTracked.ForeColor = Color.FromArgb(40, 50, 65);
+
+        sekme.HeaderActive.BackColor = Color.White;
+        sekme.HeaderActive.ForeColor = Color.FromArgb(24, 95, 165);
+        sekme.HeaderActive.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+        return gorunum;
     }
 
     /// <summary>
     /// Generic form açıcı: form zaten açıksa öne getirir, değilse yeni sekme olarak açar.
     /// </summary>
-    public void FormAc<T>() where T : Form, new()
+    public void FormAc<T>(SvgImage? ikon = null) where T : Form, new()
     {
         var acik = MdiChildren.OfType<T>().FirstOrDefault();
         if (acik is not null)
@@ -149,6 +165,8 @@ public class AnaForm : RibbonForm
             return;
         }
         var form = new T { MdiParent = this };
+        if (ikon is not null && form is XtraForm xtra)
+            xtra.IconOptions.SvgImage = ikon;   // sekmede ekranın ikonu görünür
         form.Show();
     }
 

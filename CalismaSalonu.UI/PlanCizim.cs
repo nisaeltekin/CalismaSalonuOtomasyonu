@@ -261,8 +261,11 @@ public class MasaOgesi : CizimOgesi
         float h = Kenar * d.OlcekY;   // masa yüksekliği (ekranda)
         var (dolgu, kenar) = Renkler;
 
-        // Sandalye yön vektörü: 0° = yukarı, 90° = sağ, 180° = aşağı, 270° = sol
-        double radyan = Masa.SandalyeYonu * Math.PI / 180;
+        // Sandalye yön vektörü: 0° = yukarı, 90° = sağ, 180° = aşağı, 270° = sol.
+        // Masalar kare çizildiği için çapraz yönler (yuvarlak masalardaki 72°, 144° ...) en yakın
+        // ana yöne yuvarlanır; böylece sandalye masanın kenarına ortalı ve düzgün oturur.
+        int cizimYonu = (int)(Math.Round(Masa.SandalyeYonu / 90.0) * 90) % 360;
+        double radyan = cizimYonu * Math.PI / 180;
         float yonX = (float)Math.Sin(radyan);
         float yonY = -(float)Math.Cos(radyan);
         bool dikeyYon = Math.Abs(yonY) >= Math.Abs(yonX);
@@ -302,6 +305,12 @@ public class MasaOgesi : CizimOgesi
         g.DrawString(Masa.MasaNo, yazi, yaziFircasi, merkez, Ortala);
     }
 
+    /// <summary>Tek günlük rezervasyonda sadece saatleri, çok günlüde tarihleri de yazar.</summary>
+    private static string RezervasyonMetni(Rezervasyon r) =>
+        r.BaslangicZamani.Date == r.BitisZamani.Date
+            ? $"Rezerve: {r.Uye?.AdSoyad}  •  {r.BaslangicZamani:HH:mm} - {r.BitisZamani:HH:mm}"
+            : $"Rezerve: {r.Uye?.AdSoyad}  •  {r.BaslangicZamani:dd.MM HH:mm} - {r.BitisZamani:dd.MM dddd HH:mm}";
+
     public string IpucuMetni()
     {
         var satirlar = new List<string> { $"Masa {Masa.MasaNo}  ({Masa.Grup})" };
@@ -312,8 +321,7 @@ public class MasaOgesi : CizimOgesi
                 $"Dolu: {AktifOturum.Uye.AdSoyad}  •  {bitis:dd.MM dddd HH:mm}'e kadar ayrıldı",
             MasaDurumu.Dolu =>
                 $"Dolu: {AktifOturum!.Uye.AdSoyad}  •  {(int)AktifOturum.Sure.TotalHours:00}:{AktifOturum.Sure.Minutes:00} (saatlik)",
-            MasaDurumu.Rezerve =>
-                $"Rezerve: {YaklasanRezervasyon!.BaslangicZamani:HH:mm} - {YaklasanRezervasyon.BitisZamani:HH:mm}",
+            MasaDurumu.Rezerve => RezervasyonMetni(YaklasanRezervasyon!),
             _ => "Boş"
         });
 
