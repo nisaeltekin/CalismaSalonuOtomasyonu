@@ -36,6 +36,8 @@ public class Uye : Kisi
         Abonelikler
             .Where(a => a.GecerliMi(an))
             .OrderBy(a => a.BitisTarihi is null)     // önce süreli paketler
+            .ThenBy(a => a.IlkGirisBekleniyor)       // önce başlamış olanlar
+            .ThenBy(a => a.IlkGirisBekleniyor ? a.BaslangicTarihi : DateTime.MinValue)   // bekleyenlerden önce satılan
             .ThenByDescending(a => a.BitisTarihi)
             .FirstOrDefault();
 }

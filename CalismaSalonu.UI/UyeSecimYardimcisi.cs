@@ -6,19 +6,26 @@ namespace CalismaSalonu.UI;
 /// <summary>Üye seçme kutularının ortak ayarları ve "yeni üye ekle" akışı.</summary>
 public static class UyeSecimYardimcisi
 {
-    public static List<UyeSecimSatiri> Satirlar(UyeService uyeService)
+    /// <param name="oturanlariGizle">true ise şu an salonda oturan üyeler listelenmez (masaya giriş ekranı).</param>
+    public static List<UyeSecimSatiri> Satirlar(UyeService uyeService, bool oturanlariGizle = false)
     {
         var simdi = DateTime.Now;
+        var oturanlar = new OturumService().AktifOturumlar()
+            .ToDictionary(o => o.UyeId, o => o.Masa.MasaNo);
+
         return uyeService.ListeleAboneliklerle()
+            .Where(u => !oturanlariGizle || !oturanlar.ContainsKey(u.Id))
             .Select(u => new UyeSecimSatiri(u.Id, u.AdSoyad, u.TcKimlikNo, u.Telefon,
-                                            u.GecerliAbonelik(simdi)?.Paket.Ad ?? "Yok"))
+                                            u.GecerliAbonelik(simdi)?.Paket.Ad ?? "Yok",
+                                            oturanlar.TryGetValue(u.Id, out var masaNo) ? $"Masa {masaNo}'da" : "-"))
             .ToList();
     }
 
     /// <summary>Aranabilir üye listesini hazırlar.</summary>
-    public static void Hazirla(SearchLookUpEdit kutu, UyeService uyeService)
+    public static void Hazirla(SearchLookUpEdit kutu, UyeService uyeService, bool oturanlariGizle = false)
     {
-        kutu.Properties.DataSource = Satirlar(uyeService);
+        kutu.Tag = oturanlariGizle;   // yeni üye eklenince liste aynı kuralla yenilensin
+        kutu.Properties.DataSource = Satirlar(uyeService, oturanlariGizle);
         kutu.Properties.DisplayMember = nameof(UyeSecimSatiri.AdSoyad);
         kutu.Properties.ValueMember = nameof(UyeSecimSatiri.Id);
         kutu.Properties.NullText = "Üye seçin veya arayın...";
@@ -43,7 +50,7 @@ public static class UyeSecimYardimcisi
             paketFormu.ShowDialog(sahip);
         }
 
-        kutu.Properties.DataSource = Satirlar(uyeService);
+        kutu.Properties.DataSource = Satirlar(uyeService, kutu.Tag is true);
         kutu.EditValue = uyeId;
     }
 

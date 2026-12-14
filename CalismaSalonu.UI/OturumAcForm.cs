@@ -11,7 +11,8 @@ public record UyeSecimSatiri(
     [property: DisplayName("Ad Soyad")] string AdSoyad,
     [property: DisplayName("TC Kimlik No")] string TcKimlikNo,
     [property: DisplayName("Telefon")] string Telefon,
-    [property: DisplayName("Geçerli Paket")] string Paket);
+    [property: DisplayName("Geçerli Paket")] string Paket,
+    [property: DisplayName("Durum")] string Durum);
 
 public class OturumAcForm : XtraForm
 {
@@ -28,7 +29,8 @@ public class OturumAcForm : XtraForm
         _masa = masa;
         ArayuzYardimci.DialogAyarla(this, $"Masaya Giriş - {masa.MasaNo}", 520, 270);
 
-        UyeSecimYardimcisi.Hazirla(slkUye, _uyeService);
+        // Şu an başka bir masada oturan üyeler listede gösterilmez (aynı anda iki masaya oturamaz)
+        UyeSecimYardimcisi.Hazirla(slkUye, _uyeService, oturanlariGizle: true);
 
         // Masa rezerveyse rezervasyon sahibi otomatik seçilir
         if (rezervasyon is not null)
@@ -39,7 +41,7 @@ public class OturumAcForm : XtraForm
             Text = MasaBilgisi(masa, rezervasyon),
             AutoSizeMode = LabelAutoSizeMode.Vertical
         };
-        lblMasa.Appearance.ForeColor = Color.DimGray;
+        lblMasa.Appearance.ForeColor = Color.Gray;
 
         var layout = new LayoutControl { Dock = DockStyle.Fill };
         layout.AddItem("Masa", lblMasa);

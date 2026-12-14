@@ -84,9 +84,9 @@ public class PaketSatisForm : XtraForm
             return "Geçerli paketi yok.";
 
         return string.Join("\n", devamEdenler.Select(a =>
-            a.BitisTarihi is null
-                ? $"• {a.Paket.Ad} (süresiz)"
-                : $"• {a.Paket.Ad} → {a.BitisTarihi:dd.MM.yyyy HH:mm} tarihine kadar"));
+            a.BitisTarihi is null ? $"• {a.Paket.Ad} (süresiz)"
+            : a.IlkGirisBekleniyor ? $"• {a.Paket.Ad} (henüz başlamadı, ilk girişte başlayacak)"
+            : $"• {a.Paket.Ad} → {a.BitisTarihi:dd.MM.yyyy HH:mm} tarihine kadar"));
     }
 
     private void BilgiGuncelle()
@@ -104,8 +104,9 @@ public class PaketSatisForm : XtraForm
         }
         else
         {
-            var bitis = paket.BitisTarihiHesapla(DateTime.Now);   // polimorfik çağrı
-            lblBilgi.Text = $"Tutar: {paket.Fiyat:c2}\nGeçerlilik: {bitis:dd.MM.yyyy HH:mm} tarihine kadar";
+            lblBilgi.Text = $"Tutar: {paket.Fiyat:c2}\n" +
+                            "Süre, üyenin masaya ilk oturduğu anda başlar (o günden itibaren " +
+                            $"{((SureliPaket)paket).GunSayisi} gün, son gün 23:59'a kadar).";
             rdOdeme.Enabled = true;
         }
     }
@@ -127,8 +128,8 @@ public class PaketSatisForm : XtraForm
         if (devamEdenler.Count > 0)
         {
             var eski = devamEdenler.OrderByDescending(a => a.BaslangicTarihi).First();
-            var gecerlilik = eski.BitisTarihi is null
-                ? "süresiz"
+            var gecerlilik = eski.BitisTarihi is null ? "süresiz"
+                : eski.IlkGirisBekleniyor ? "henüz kullanılmadı"
                 : $"{eski.BitisTarihi:dd.MM.yyyy HH:mm} tarihine kadar geçerli";
 
             bool onay = Mesaj.Onay(
@@ -145,9 +146,15 @@ public class PaketSatisForm : XtraForm
         {
             var abonelik = _uyeService.PaketSat(_uyeId, yeniPaket.Id, (OdemeYontemi)rdOdeme.EditValue, mevcutPaketiDegistir);
 
-            Mesaj.Bilgi(abonelik.OdenenTutar > 0
-                ? $"Satış tamamlandı.\nTahsil edilen: {abonelik.OdenenTutar:c2}\nBitiş: {abonelik.BitisTarihi:dd.MM.yyyy HH:mm}"
-                : "Saatlik kullanım kaydı oluşturuldu.");
+            var mesaj = abonelik.OdenenTutar > 0
+                ? $"Satış tamamlandı.\nTahsil edilen: {abonelik.OdenenTutar:c2}\n" +
+                  (abonelik.IlkGirisBekleniyor
+                      ? "Paket süresi üyenin masaya ilk oturduğu anda başlayacak."
+                      : $"Bitiş: {abonelik.BitisTarihi:dd.MM.yyyy HH:mm}")
+                : "Saatlik kullanım kaydı oluşturuldu.";
+            if (_uyeService.SonOturumNotu is { } oturumNotu)
+                mesaj += "\n\n" + oturumNotu;   // üye salondaysa masasındaki değişiklik
+            Mesaj.Bilgi(mesaj);
         });
 
         if (basarili)

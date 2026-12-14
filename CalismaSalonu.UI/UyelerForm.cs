@@ -31,6 +31,7 @@ public static class PaketRenkleri
 public record UyeListeSatiri(
     [property: Browsable(false)] int Id,
     [property: DisplayName("Ad Soyad")] string AdSoyad,
+    [property: DisplayName("Masa")] string Masa,
     [property: DisplayName("TC Kimlik No")] string TcKimlikNo,
     [property: DisplayName("Telefon")] string Telefon,
     [property: DisplayName("E-posta")] string? Eposta,
@@ -116,20 +117,25 @@ public class UyelerForm : XtraForm, IYenilenebilirForm, IYeniKayitEkrani
         Mesaj.Dene(() =>
         {
             var simdi = DateTime.Now;
+            var oturanlar = new OturumService().AktifOturumlar()
+                .ToDictionary(o => o.UyeId, o => o.Masa.MasaNo);
             grid.DataSource = _uyeService.ListeleAboneliklerle()
-                .Select(u => SatiraDonustur(u, simdi))
+                .Select(u => SatiraDonustur(u, simdi, oturanlar.GetValueOrDefault(u.Id)))
                 .ToList();
             islemSutunu.Uygula();
             BicimleriAyarla();
         });
     }
 
-    private static UyeListeSatiri SatiraDonustur(Uye u, DateTime simdi)
+    /// <param name="masaNo">Üye şu an salondaysa oturduğu masa, değilse null.</param>
+    private static UyeListeSatiri SatiraDonustur(Uye u, DateTime simdi, string? masaNo)
     {
         var abonelik = u.GecerliAbonelik(simdi);
         return new UyeListeSatiri(
-            u.Id, u.AdSoyad, u.TcKimlikNo, u.Telefon, u.Eposta, u.OkulBolum,
-            abonelik?.Paket.Ad ?? "Yok",
+            u.Id, u.AdSoyad, masaNo ?? "-", u.TcKimlikNo, u.Telefon, u.Eposta, u.OkulBolum,
+            abonelik is null ? (masaNo is null ? "Yok" : PaketsizOturuyor)
+                : abonelik.IlkGirisBekleniyor ? $"{abonelik.Paket.Ad} · ilk girişte başlar"
+                : abonelik.Paket.Ad,
             abonelik?.Paket.TurAdi ?? "-",
             abonelik?.BitisTarihi,
             u.OlusturmaTarihi);
@@ -165,9 +171,22 @@ public class UyelerForm : XtraForm, IYenilenebilirForm, IYeniKayitEkrani
         }
     }
 
-    /// <summary>Paketi 3 gün içinde bitecek üyelerin bitiş hücresi kırmızı ve kalın yazılır.</summary>
+    /// <summary>Eski kayıtlarda kalmış tutarsızlık: paketi yok ama masada oturuyor (çıkış yapılmalı).</summary>
+    private const string PaketsizOturuyor = "Yok · paketsiz oturuyor!";
+
+    /// <summary>
+    /// Paketi 3 gün içinde bitecek üyelerin bitiş hücresi, paketsiz oturanların paket hücresi kırmızı ve kalın yazılır.
+    /// </summary>
     private void GridView_RowCellStyle(object sender, RowCellStyleEventArgs e)
     {
+        if (e.Column.FieldName == nameof(UyeListeSatiri.GecerliPaket)
+            && gridView.GetRow(e.RowHandle) is UyeListeSatiri { GecerliPaket: PaketsizOturuyor })
+        {
+            e.Appearance.ForeColor = Color.Firebrick;
+            e.Appearance.Font = KalinFont;
+            return;
+        }
+
         if (e.Column.FieldName != nameof(UyeListeSatiri.PaketBitis)) return;
 
         if (gridView.GetRow(e.RowHandle) is UyeListeSatiri { PaketBitis: { } bitis }

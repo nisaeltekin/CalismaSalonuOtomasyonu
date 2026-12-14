@@ -13,6 +13,7 @@ public class OturumService
     private readonly MasaRepository _masaRepo = new();
     private readonly RezervasyonRepository _rezervasyonRepo = new();
     private readonly OdemeRepository _odemeRepo = new();
+    private readonly UyeAbonelikRepository _abonelikRepo = new();
 
     /// <summary>
     /// Paket süresi dolan oturumları kapatır (masa otomatik boşalır).
@@ -71,12 +72,16 @@ public class OturumService
 
         var abonelik = uye.GecerliAbonelik(simdi) ?? throw new GecerliAbonelikYokException(uye.AdSoyad);
 
+        // Süreli paket ilk girişte başlar: süresi şu andan itibaren hesaplanır (kayıt, oturum açılınca yapılır)
+        bool paketBasladi = abonelik.IlkGirisBekleniyor;
+        abonelik.Baslat(simdi);
+
         // Süreli pakette masa, üyenin (art arda alınmış) süreli paketleri bitene kadar ona ayrılır
         DateTime? planlananBitis = null;
         if (abonelik.BitisTarihi is not null)
         {
             planlananBitis = uye.Abonelikler
-                .Where(a => a.Aktif && a.BitisTarihi > simdi)
+                .Where(a => a.Aktif && !a.IlkGirisBekleniyor && a.BitisTarihi > simdi)
                 .Max(a => a.BitisTarihi);
 
             var cakisan = _rezervasyonRepo.GetirMasaninBekleyenleri(masaId)
@@ -96,6 +101,8 @@ public class OturumService
             PlanlananBitis = planlananBitis
         };
         _oturumRepo.Ekle(oturum);
+        if (paketBasladi)
+            _abonelikRepo.Guncelle(abonelik);
 
         if (rezervasyon is not null)
         {

@@ -4861,6 +4861,9 @@ namespace CalismaSalonu.DataAccess.Migrations
                     b.Property<DateTime?>("BitisTarihi")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IlkGirisBekleniyor")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("OdenenTutar")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");

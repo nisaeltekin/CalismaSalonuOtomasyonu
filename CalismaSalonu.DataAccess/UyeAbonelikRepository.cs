@@ -22,7 +22,7 @@ public class UyeAbonelikRepository : GenericRepository<UyeAbonelik>
         var sinir = simdi.AddDays(gunSayisi);
         using var ctx = YeniContext();
         return ctx.UyeAbonelikleri.AsNoTracking()
-            .Where(a => a.Aktif && a.BitisTarihi != null
+            .Where(a => a.Aktif && !a.IlkGirisBekleniyor && a.BitisTarihi != null
                      && a.BitisTarihi >= simdi && a.BitisTarihi <= sinir)
             .Include(a => a.Uye)
             .Include(a => a.Paket)
