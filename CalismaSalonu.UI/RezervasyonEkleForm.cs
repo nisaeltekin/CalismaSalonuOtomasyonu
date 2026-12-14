@@ -16,8 +16,9 @@ public class RezervasyonEkleForm : XtraForm
     private readonly SearchLookUpEdit slkUye = new();
     private readonly LookUpEdit lkpSalon = new();
     private readonly LookUpEdit lkpMasa = new();
-    private readonly DateEdit dtTarih = new();
+    private readonly DateEdit dtTarih = new();          // başlangıç tarihi
     private readonly ComboBoxEdit cmbBaslangic = new();
+    private readonly DateEdit dtBitisTarihi = new();    // çok günlü rezervasyon için ayrı bitiş tarihi
     private readonly ComboBoxEdit cmbBitis = new();
     private readonly TextEdit txtNot = new();
     private readonly SimpleButton btnKaydet = ArayuzYardimci.AnaButon("Rezervasyon Yap");
@@ -26,7 +27,7 @@ public class RezervasyonEkleForm : XtraForm
     /// <param name="sabitMasa">Salon planından gelindiyse seçili masa; salon ve masa kilitlenir.</param>
     public RezervasyonEkleForm(Masa? sabitMasa = null)
     {
-        ArayuzYardimci.DialogAyarla(this, "Yeni Rezervasyon", 520, 420);
+        ArayuzYardimci.DialogAyarla(this, "Yeni Rezervasyon", 520, 470);
 
         UyeSecimYardimcisi.Hazirla(slkUye, _uyeService);
 
@@ -45,28 +46,31 @@ public class RezervasyonEkleForm : XtraForm
         lkpMasa.Properties.Columns.Add(new LookUpColumnInfo(nameof(Masa.Grup), "Konum"));
         lkpMasa.Properties.NullText = "Masa seçin...";
 
-        // Saatler: 07:00 - 23:30 arası yarım saatlik dilimler
+        // Saatler: 07:00 - 23:30 arası yarım saatlik dilimler; bitişte ayrıca gün sonu (23:59)
         var saatler = Enumerable.Range(14, 34)
             .Select(i => TimeSpan.FromMinutes(i * 30).ToString(@"hh\:mm"))
             .ToArray();
+        cmbBaslangic.Properties.Items.AddRange(saatler);
+        cmbBitis.Properties.Items.AddRange(saatler);
+        cmbBitis.Properties.Items.Add(GunSonu);
         foreach (var cmb in new[] { cmbBaslangic, cmbBitis })
-        {
-            cmb.Properties.Items.AddRange(saatler);
             cmb.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
-        }
 
-        VarsayilanZamaniAyarla();
         dtTarih.Properties.MinValue = DateTime.Today;
+        dtBitisTarihi.Properties.MinValue = DateTime.Today;
+        VarsayilanZamaniAyarla();
         cmbBaslangic.SelectedIndexChanged += (s, e) => BitisiAyarla();
+        dtTarih.EditValueChanged += (s, e) => BitisiAyarla();
 
         var layout = new LayoutControl { Dock = DockStyle.Fill };
         layout.AddItem("Üye", slkUye);
         layout.AddItem(" ", UyeSecimYardimcisi.YeniUyeButonu(this, slkUye, _uyeService));
         layout.AddItem("Salon", lkpSalon);
         layout.AddItem("Masa", lkpMasa);
-        layout.AddItem("Tarih", dtTarih);
-        layout.AddItem("Başlangıç", cmbBaslangic);
-        layout.AddItem("Bitiş", cmbBitis);
+        layout.AddItem("Başlangıç tarihi", dtTarih);
+        layout.AddItem("Başlangıç saati", cmbBaslangic);
+        layout.AddItem("Bitiş tarihi", dtBitisTarihi);
+        layout.AddItem("Bitiş saati", cmbBitis);
         layout.AddItem("Not", txtNot);
 
         Controls.Add(layout);
@@ -110,12 +114,15 @@ public class RezervasyonEkleForm : XtraForm
         BitisiAyarla();
     }
 
+    private const string GunSonu = "23:59";
+
+    /// <summary>Başlangıç değişince bitişi aynı gün +2 saat önerir. Çok günlü rezervasyon için bitiş tarihi elle değiştirilir.</summary>
     private void BitisiAyarla()
     {
         int i = cmbBaslangic.SelectedIndex;
         if (i < 0) return;
-        int bitisIndeksi = Math.Min(i + 4, cmbBitis.Properties.Items.Count - 1);   // +2 saat
-        cmbBitis.SelectedIndex = bitisIndeksi;
+        dtBitisTarihi.EditValue = dtTarih.EditValue;
+        cmbBitis.SelectedIndex = Math.Min(i + 4, cmbBitis.Properties.Items.Count - 1);   // +2 saat
     }
 
     private void MasalariYukle()
@@ -137,17 +144,19 @@ public class RezervasyonEkleForm : XtraForm
                 throw new IsKuraliException("Lütfen bir üye seçin.");
             if (lkpMasa.EditValue is not int masaId)
                 throw new IsKuraliException("Lütfen bir salon ve masa seçin.");
-            if (dtTarih.EditValue is not DateTime tarih)
-                throw new IsKuraliException("Lütfen bir tarih seçin.");
+            if (dtTarih.EditValue is not DateTime tarih || dtBitisTarihi.EditValue is not DateTime bitisTarihi)
+                throw new IsKuraliException("Lütfen başlangıç ve bitiş tarihlerini seçin.");
             if (cmbBaslangic.EditValue is not string bas || cmbBitis.EditValue is not string bit)
                 throw new IsKuraliException("Lütfen başlangıç ve bitiş saatlerini seçin.");
 
             var baslangic = tarih.Date + TimeSpan.Parse(bas);
-            var bitis = tarih.Date + TimeSpan.Parse(bit);
+            var bitis = bit == GunSonu
+                ? bitisTarihi.Date.AddDays(1).AddMinutes(-1)          // gün sonu: 23:59
+                : bitisTarihi.Date + TimeSpan.Parse(bit);
             var not = string.IsNullOrWhiteSpace(txtNot.Text) ? null : txtNot.Text.Trim();
 
             var r = _rezervasyonService.Olustur(uyeId, masaId, baslangic, bitis, not);
-            Mesaj.Bilgi($"Rezervasyon oluşturuldu.\n{r.BaslangicZamani:dd.MM.yyyy HH:mm} - {r.BitisZamani:HH:mm}");
+            Mesaj.Bilgi($"Rezervasyon oluşturuldu.\n{r.BaslangicZamani:dd.MM.yyyy HH:mm} - {r.BitisZamani:dd.MM.yyyy HH:mm}");
         });
 
         if (basarili)
