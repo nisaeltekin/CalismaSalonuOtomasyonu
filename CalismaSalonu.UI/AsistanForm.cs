@@ -80,28 +80,19 @@ public class AsistanForm : XtraForm, IYenilenebilirForm
     {
         var panel = new PanelControl { Dock = DockStyle.Fill, Padding = new Padding(8) };
 
-        var hizli = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 38, BackColor = Color.Transparent, WrapContents = false };
-        foreach (var soru in new[]
-                 {
-                     "Şu an salonda kaç kişi var?",
-                     "Paketi 3 gün içinde bitecek kimler var?",
-                     "Bugünkü gelir ne kadar?"
-                 })
+        // Örnek mesajlar tek bir butonun menüsünde durur (ekranda kalabalık yapmasın)
+        var hizli = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, BackColor = Color.Transparent, WrapContents = false };
+        var btnOrnekler = ArayuzYardimci.MetinliButon("Örnek mesajlar  ▾", Ikonlar.OrnekMetin, () => { }, 170);
+        var menu = OrnekMesajMenusu();
+        btnOrnekler.Click += (s, e) => menu.Show(btnOrnekler, new Point(0, btnOrnekler.Height));
+        var lblIpucu = new LabelControl
         {
-            var b = new SimpleButton { Text = soru, Height = 30, Margin = new Padding(0, 0, 6, 0) };
-            b.Width = TextRenderer.MeasureText(soru, b.Font).Width + 24;
-            b.Click += async (s, e) => { txtSoru.Text = soru; await GonderAsync(); };
-            hizli.Controls.Add(b);
-        }
-        var ornek = new SimpleButton { Text = "Örnek işlem", Height = 30, Width = 110 };
-        ornek.Click += (s, e) =>
-        {
-            txtSoru.Text = "Ad Soyad'a yarın 14-18 arası sessiz salonda cam kenarı masa ayır";
-            txtSoru.Focus();
-            txtSoru.SelectionStart = 0;
-            txtSoru.SelectionLength = 8;
+            Text = "Soru sorabilir ya da \"... için yarın 14-18 arası masa ayır\" gibi işlem isteyebilirsiniz.",
+            Margin = new Padding(8, 10, 0, 0)
         };
-        hizli.Controls.Add(ornek);
+        lblIpucu.Appearance.ForeColor = Color.Gray;
+        hizli.Controls.Add(btnOrnekler);
+        hizli.Controls.Add(lblIpucu);
 
         var alt = new PanelControl { Dock = DockStyle.Bottom, Height = 40, BorderStyle = BorderStyles.NoBorder };
         txtSoru.Dock = DockStyle.Fill;
@@ -190,6 +181,62 @@ public class AsistanForm : XtraForm, IYenilenebilirForm
         panel.Controls.Add(grpPaket);
         grpPaket.BringToFront();
         return panel;
+    }
+
+    // Sorular olduğu gibi gönderilir; işlem örneklerinde {uye} yerine kayıtlı rastgele bir üyenin adı yazılır
+    private static readonly string[] OrnekSorular =
+    {
+        "Şu an salonda kaç kişi var, hangi salon daha dolu?",
+        "Sessiz salon ile grup çalışma salonunun doluluğunu karşılaştır.",
+        "Şu an boş cam kenarı masa var mı?",
+        "Salondakilerden kaçı saatlik, kaçı paketli?",
+        "Bugün ve yarın için bekleyen rezervasyonları listele.",
+        "Paketi 3 gün içinde bitecek üyeler kimler?",
+        "Bugünkü gelir ne kadar, son 7 günle karşılaştırır mısın?",
+        "Paket fiyatlarımızı listele ve kısaca karşılaştır.",
+        "Paketi bitmek üzere olan üyelere gönderilecek kısa bir hatırlatma mesajı yaz.",
+        "Bugünkü duruma göre görevliye 3 kısa öneri ver."
+    };
+
+    private static readonly string[] OrnekIslemler =
+    {
+        "{uye} için yarın 14-18 arası sessiz salonda cam kenarı bir masa ayır",
+        "{uye} için şimdi grup çalışma salonunda bir masa ayır ve oturt",
+        "{uye} için bu akşam 19-23 arası prizli bir masa rezerve et",
+        "{uye} için cumartesi 10:00-14:00 arası grup salonunda masa ayır",
+        "{uye} için şimdi sessiz salonda bir masaya oturt"
+    };
+
+    private ContextMenuStrip OrnekMesajMenusu()
+    {
+        var menu = new ContextMenuStrip { Font = new Font("Segoe UI", 10f) };
+
+        void Baslik(string metin)
+        {
+            var baslik = new ToolStripMenuItem(metin) { Enabled = false };
+            baslik.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+            menu.Items.Add(baslik);
+        }
+
+        Baslik("Sorular");
+        foreach (var soru in OrnekSorular)
+            menu.Items.Add(soru, null, async (s, e) => await OrnekGonderAsync(soru));
+
+        menu.Items.Add(new ToolStripSeparator());
+        Baslik("İşlemler (kayıtlı bir üyenin adıyla)");
+        foreach (var islem in OrnekIslemler)
+            menu.Items.Add(islem.Replace("{uye}", "<üye>"), null, async (s, e) => await OrnekGonderAsync(islem));
+
+        return menu;
+    }
+
+    private async Task OrnekGonderAsync(string sablon)
+    {
+        if (_mesgul) return;
+        var uyeler = lkpUye.Properties.DataSource as List<Uye>;
+        var uye = uyeler is { Count: > 0 } ? uyeler[Random.Shared.Next(uyeler.Count)].AdSoyad : "Ali Yılmaz";
+        txtSoru.Text = sablon.Replace("{uye}", uye);
+        await GonderAsync();
     }
 
     public void Yenile()
