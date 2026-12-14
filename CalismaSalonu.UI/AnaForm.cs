@@ -1,12 +1,14 @@
 ﻿using CalismaSalonu.Business;
+using CalismaSalonu.DataAccess;
+using DevExpress.LookAndFeel;
 using DevExpress.Utils;
 using DevExpress.Utils.Svg;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Docking2010;
 using DevExpress.XtraBars.Docking2010.Views.Tabbed;
+using DevExpress.XtraBars.Helpers;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
-using CalismaSalonu.DataAccess;
 
 namespace CalismaSalonu.UI;
 
@@ -16,12 +18,20 @@ public class AnaForm : RibbonForm
     private readonly RibbonStatusBar statusBar = new();
     private readonly DocumentManager documentManager = new();
     private readonly BarStaticItem lblKullanici = new();
+    private readonly BarStaticItem lblDoluluk = new();
+    private readonly BarStaticItem lblAsistan = new();
     private readonly BarStaticItem lblSaat = new();
     private readonly System.Windows.Forms.Timer saatTimer = new() { Interval = 1000 };
+    private readonly System.Windows.Forms.Timer durumTimer = new() { Interval = 30_000 };
+    private readonly IYapayZekaServisi _ai = new OllamaServisi();
+
+    /// <summary>Ekran türü → ribbon butonu (açık olan ekranın butonu seçili görünür).</summary>
+    private readonly Dictionary<Type, BarButtonItem> _ekranButonlari = new();
 
     public AnaForm()
     {
-        Text = "Çalışma Salonu Otomasyonu";
+        Text = "Odak";
+        IconOptions.SvgImage = Ikonlar.Logo;
         WindowState = FormWindowState.Maximized;
         IsMdiContainer = true;
 
@@ -34,16 +44,27 @@ public class AnaForm : RibbonForm
         Controls.Add(statusBar);
         Controls.Add(ribbon);
 
-        // Açılan ekranlar sekme (tab) olarak görünür
+        // Ekranlar arka planda açık kalır ama sekme başlıkları gizlenir; geçiş ribbon'dan yapılır
         documentManager.MdiParent = this;
-        documentManager.View = SekmeGorunumu();
+        documentManager.View = new TabbedView
+        {
+            DocumentGroupProperties = { ShowTabHeader = false }
+        };
 
         RibbonOlustur();
+        SagUstButonlariOlustur();
         DurumCubugunuOlustur();
-        Shown += (s, e) => FormAc<SalonPlaniForm>(Ikonlar.SalonPlani);
+        Shown += (s, e) => EkranAc<SalonPlaniForm>();
 
-        // Sekmeler arasında geçiş yapılınca açılan ekran verilerini yeniler
-        MdiChildActivate += (s, e) => (ActiveMdiChild as IYenilenebilirForm)?.Yenile();
+        // Başka ekrana geçilince o ekranın verisi yenilenir ve ribbon'daki butonu seçili görünür
+        MdiChildActivate += (s, e) =>
+        {
+            (ActiveMdiChild as IYenilenebilirForm)?.Yenile();
+            AktifEkraniIsaretle();
+        };
+
+        // Seçilen tema bir sonraki açılış için kaydedilir
+        UserLookAndFeel.Default.StyleChanged += (s, e) => TemaAyarlari.Kaydet();
     }
 
     private void RibbonOlustur()
@@ -51,34 +72,34 @@ public class AnaForm : RibbonForm
         // ---- Salon ----
         var sayfaSalon = Sayfa("Salon");
         Grup(sayfaSalon, "Salon",
-            Buton("Salon Planı", Ikonlar.SalonPlani, (s, e) => FormAc<SalonPlaniForm>(Ikonlar.SalonPlani)),
-            Buton("Aktif Oturumlar", Ikonlar.AktifOturumlar, (s, e) => FormAc<AktifOturumlarForm>(Ikonlar.AktifOturumlar)));
+            EkranButonu<SalonPlaniForm>("Salon Planı", Ikonlar.SalonPlani),
+            EkranButonu<AktifOturumlarForm>("Aktif Oturumlar", Ikonlar.AktifOturumlar));
         Grup(sayfaSalon, "Genel Bakış",
-            Buton("Dashboard", Ikonlar.Dashboard, (s, e) => FormAc<DashboardForm>(Ikonlar.Dashboard)));
+            EkranButonu<DashboardForm>("Dashboard", Ikonlar.Dashboard));
 
         // ---- Üyeler ----
         var sayfaUye = Sayfa("Üyeler");
         Grup(sayfaUye, "Üye İşlemleri",
-            Buton("Üyeler", Ikonlar.Uyeler, (s, e) => FormAc<UyelerForm>(Ikonlar.Uyeler)),
-            Buton("Rezervasyonlar", Ikonlar.Rezervasyonlar, (s, e) => FormAc<RezervasyonlarForm>(Ikonlar.Rezervasyonlar)));
+            EkranButonu<UyelerForm>("Üyeler", Ikonlar.Uyeler),
+            EkranButonu<RezervasyonlarForm>("Rezervasyonlar", Ikonlar.Rezervasyonlar));
 
         // ---- Raporlar ----
         var sayfaRapor = Sayfa("Raporlar");
         Grup(sayfaRapor, "Raporlar",
-            Buton("Ödemeler", Ikonlar.Odemeler, (s, e) => FormAc<OdemelerForm>(Ikonlar.Odemeler)),
-            Buton("Raporlar", Ikonlar.Raporlar, (s, e) => FormAc<RaporlarForm>(Ikonlar.Raporlar)));
+            EkranButonu<OdemelerForm>("Ödemeler", Ikonlar.Odemeler),
+            EkranButonu<RaporlarForm>("Raporlar", Ikonlar.Raporlar));
 
         // ---- Yapay Zeka ----
         var sayfaAI = Sayfa("Asistan");
         Grup(sayfaAI, "Yapay Zeka",
-            Buton("Salon Asistanı", Ikonlar.Asistan, (s, e) => FormAc<AsistanForm>(Ikonlar.Asistan)));
+            EkranButonu<AsistanForm>("Salon Asistanı", Ikonlar.Asistan));
 
         // ---- Yönetim (sadece yönetici görür) ----
         var sayfaYonetim = Sayfa("Yönetim");
         Grup(sayfaYonetim, "Tanımlar",
-            Buton("Paketler", Ikonlar.Paket, (s, e) => FormAc<PaketlerForm>(Ikonlar.Paket)),
-            Buton("Salon ve Masalar", Ikonlar.Masa, (s, e) => FormAc<MasalarForm>(Ikonlar.Masa)),
-            Buton("Personel", Ikonlar.Personel, (s, e) => FormAc<PersonelForm>(Ikonlar.Personel)));
+            EkranButonu<PaketlerForm>("Paketler", Ikonlar.Paket),
+            EkranButonu<MasalarForm>("Salon ve Masalar", Ikonlar.Masa),
+            EkranButonu<PersonelForm>("Personel", Ikonlar.Personel));
         Grup(sayfaYonetim, "Örnek Veri",
             Buton("Örnek Veri Oluştur", Ikonlar.VeriEkle, (s, e) => OrnekVeriOlustur()),
             Buton("Örnek Veriyi Sil", Ikonlar.VeriSil, (s, e) => OrnekVeriSil()));
@@ -89,18 +110,84 @@ public class AnaForm : RibbonForm
             Buton("Oturumu Kapat", Ikonlar.Cikis, (s, e) => OturumuKapat()));
     }
 
+    /// <summary>Ribbon sekmelerinin sağ tarafı: tema, renk paleti ve hakkında.</summary>
+    private void SagUstButonlariOlustur()
+    {
+        var tema = new SkinDropDownButtonItem { Caption = "Tema" };
+        var palet = new SkinPaletteDropDownButtonItem { Caption = "Renk paleti" };
+        var hakkinda = new BarButtonItem(ribbon.Manager, "Hakkında")
+        {
+            PaintStyle = BarItemPaintStyle.CaptionGlyph
+        };
+        hakkinda.ImageOptions.SvgImage = Ikonlar.Bilgi;
+        hakkinda.ItemClick += (s, e) =>
+        {
+            using var form = new HakkindaForm();
+            form.ShowDialog(this);
+        };
+
+        ribbon.Items.AddRange(new BarItem[] { tema, palet, hakkinda });
+        ribbon.PageHeaderItemLinks.Add(tema);
+        ribbon.PageHeaderItemLinks.Add(palet);
+        ribbon.PageHeaderItemLinks.Add(hakkinda);
+    }
+
     private void DurumCubugunuOlustur()
     {
         var p = AktifKullanici.Personel;
         lblKullanici.Caption = p is null ? "" : $"👤 {p.AdSoyad} ({p.RolAciklamasi})";
         lblSaat.Alignment = BarItemLinkAlignment.Right;
 
-        ribbon.Items.AddRange(new BarItem[] { lblKullanici, lblSaat });
+        ribbon.Items.AddRange(new BarItem[] { lblKullanici, lblDoluluk, lblAsistan, lblSaat });
         statusBar.ItemLinks.Add(lblKullanici);
+        statusBar.ItemLinks.Add(lblDoluluk, true);
+        statusBar.ItemLinks.Add(lblAsistan, true);
         statusBar.ItemLinks.Add(lblSaat);
 
         saatTimer.Tick += (s, e) => lblSaat.Caption = DateTime.Now.ToString("dd MMMM yyyy dddd  HH:mm:ss");
         saatTimer.Start();
+
+        Shown += async (s, e) => await DurumuGuncelleAsync();
+        durumTimer.Tick += async (s, e) => await DurumuGuncelleAsync();
+        durumTimer.Start();
+    }
+
+    /// <summary>Durum çubuğundaki doluluk ve yapay zeka durumunu günceller (30 saniyede bir).</summary>
+    private async Task DurumuGuncelleAsync()
+    {
+        try
+        {
+            int toplam = new MasaService().TumMasalar().Count;
+            int dolu = new OturumService().AktifOturumlar().Count;
+            int oran = toplam == 0 ? 0 : 100 * dolu / toplam;
+            lblDoluluk.Caption = $"Dolu: {dolu} / {toplam} masa (%{oran})";
+        }
+        catch
+        {
+            lblDoluluk.Caption = "Doluluk bilinmiyor";
+        }
+
+        bool hazir = await _ai.HazirMiAsync();
+        if (IsDisposed) return;
+        lblAsistan.Caption = hazir ? "● Asistan hazır" : "● Asistan kapalı (Ollama açık değil)";
+        lblAsistan.ItemAppearance.Normal.ForeColor = hazir ? Color.FromArgb(59, 109, 17) : Color.FromArgb(163, 45, 45);
+    }
+
+    // ---------- Klavye kısayolları ----------
+
+    /// <summary>F5: açık ekranı yeniler. Ctrl+N: açık ekranda yeni kayıt.</summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        switch (keyData)
+        {
+            case Keys.F5 when ActiveMdiChild is IYenilenebilirForm ekran:
+                ekran.Yenile();
+                return true;
+            case Keys.Control | Keys.N when ActiveMdiChild is IYeniKayitEkrani ekran:
+                ekran.YeniKayit();
+                return true;
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
     }
 
     // ---------- Yardımcı metotlar ----------
@@ -132,29 +219,31 @@ public class AnaForm : RibbonForm
         return buton;
     }
 
-    /// <summary>
-    /// Açılan ekranların sekmeleri: araç çubuğundaki butonlarla karışmasın diye
-    /// sekmeler hafif mavi zeminli, seçili sekme beyaz ve kalın yazılı görünür.
-    /// </summary>
-    private static TabbedView SekmeGorunumu()
+    /// <summary>Bir ekranı açan ribbon butonu. Ekran açıkken buton seçili (basılı) görünür.</summary>
+    private BarButtonItem EkranButonu<T>(string baslik, SvgImage ikon) where T : Form, new()
     {
-        var gorunum = new TabbedView();
-        var sekme = gorunum.AppearancePage;
+        var buton = Buton(baslik, ikon, (s, e) => EkranAc<T>());
+        buton.ButtonStyle = BarButtonStyle.Check;
+        _ekranButonlari[typeof(T)] = buton;
+        return buton;
+    }
 
-        sekme.Header.BackColor = Color.FromArgb(228, 236, 246);
-        sekme.Header.ForeColor = Color.FromArgb(70, 80, 95);
+    private void EkranAc<T>() where T : Form, new()
+    {
+        var ikon = _ekranButonlari.TryGetValue(typeof(T), out var buton) ? buton.ImageOptions.SvgImage : null;
+        FormAc<T>(ikon);
+        AktifEkraniIsaretle();
+    }
 
-        sekme.HeaderHotTracked.BackColor = Color.FromArgb(210, 224, 242);
-        sekme.HeaderHotTracked.ForeColor = Color.FromArgb(40, 50, 65);
-
-        sekme.HeaderActive.BackColor = Color.White;
-        sekme.HeaderActive.ForeColor = Color.FromArgb(24, 95, 165);
-        sekme.HeaderActive.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
-        return gorunum;
+    private void AktifEkraniIsaretle()
+    {
+        var aktifTur = ActiveMdiChild?.GetType();
+        foreach (var (tur, buton) in _ekranButonlari)
+            buton.Down = tur == aktifTur;
     }
 
     /// <summary>
-    /// Generic form açıcı: form zaten açıksa öne getirir, değilse yeni sekme olarak açar.
+    /// Generic form açıcı: form zaten açıksa öne getirir, değilse yeni olarak açar.
     /// </summary>
     public void FormAc<T>(SvgImage? ikon = null) where T : Form, new()
     {
@@ -166,7 +255,7 @@ public class AnaForm : RibbonForm
         }
         var form = new T { MdiParent = this };
         if (ikon is not null && form is XtraForm xtra)
-            xtra.IconOptions.SvgImage = ikon;   // sekmede ekranın ikonu görünür
+            xtra.IconOptions.SvgImage = ikon;
         form.Show();
     }
 

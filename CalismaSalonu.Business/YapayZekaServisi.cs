@@ -12,6 +12,9 @@ public record SohbetMesaji(string Rol, string Icerik);
 public interface IYapayZekaServisi
 {
     Task<string> GonderAsync(IEnumerable<SohbetMesaji> mesajlar, bool jsonCikti = false, CancellationToken iptal = default);
+
+    /// <summary>Servis şu an cevap verebilir durumda mı? (durum çubuğundaki gösterge için)</summary>
+    Task<bool> HazirMiAsync();
 }
 
 /// <summary>Bilgisayarda çalışan Ollama üzerinden yerel dil modeli.</summary>
@@ -36,6 +39,20 @@ public class OllamaServisi : IYapayZekaServisi
     {
         _model = model;
         _adres = adres.TrimEnd('/');
+    }
+
+    public async Task<bool> HazirMiAsync()
+    {
+        try
+        {
+            using var zamanAsimi = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+            using var yanit = await Istemci.GetAsync($"{_adres}/api/tags", zamanAsimi.Token);
+            return yanit.IsSuccessStatusCode;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     public async Task<string> GonderAsync(IEnumerable<SohbetMesaji> mesajlar, bool jsonCikti = false, CancellationToken iptal = default)
