@@ -11,7 +11,7 @@ namespace CalismaSalonu.UI;
 /// Araç çubuğu, aranabilir liste, yeni/düzenle/sil ve Excel'e aktarma burada bir kez yazılır;
 /// alt sınıflar yalnızca verinin nereden geleceğini ve hangi pencerenin açılacağını söyler.
 /// </summary>
-public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TSatir : class
+public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm, IYeniKayitEkrani where TSatir : class
 {
     protected readonly GridControl Grid = new() { Dock = DockStyle.Fill };
     protected readonly GridView GridView;
@@ -27,6 +27,7 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
 
         GridView = new GridView(Grid);
         Grid.MainView = GridView;
+        ListeGorunumu.Uygula(GridView);
         GridView.OptionsView.ShowGroupPanel = false;
         GridView.OptionsSelection.EnableAppearanceFocusedCell = false;
         GridView.OptionsFind.AlwaysVisible = true;
@@ -50,10 +51,10 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
         _islemSutunu = new SatirIslemSutunu(GridView, islemler.ToArray());
 
         if (YeniKayitDestekleniyor)
-            AracCubugu.Controls.Add(ArayuzYardimci.MetinliButon("Yeni", Ikonlar.Yeni, YeniTikla, 100));
+            AracCubugu.Controls.Add(ArayuzYardimci.MetinliButon("Yeni", Ikonlar.Yeni, YeniTikla, 100, "Yeni kayıt (Ctrl+N)"));
         Arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
-            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile));
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yenile));
 
         Controls.Add(Grid);
         Controls.Add(Arac);
@@ -105,6 +106,12 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
         if (satir is null)
             Mesaj.Uyari("Lütfen listeden bir kayıt seçin.");
         return satir;
+    }
+
+    /// <summary>Ctrl+N kısayolu.</summary>
+    public void YeniKayit()
+    {
+        if (YeniKayitDestekleniyor) YeniTikla();
     }
 
     private void YeniTikla()

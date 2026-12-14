@@ -33,6 +33,7 @@ public class OdemelerForm : XtraForm, IYenilenebilirForm
 
         gridView = new GridView(grid);
         grid.MainView = gridView;
+        ListeGorunumu.Uygula(gridView);
         gridView.OptionsBehavior.Editable = false;
         gridView.OptionsView.ShowGroupPanel = true;     // sütun sürükleyerek gruplama
         gridView.GroupPanelText = "Gruplamak istediğiniz sütun başlığını buraya sürükleyin";
@@ -63,7 +64,7 @@ public class OdemelerForm : XtraForm, IYenilenebilirForm
         arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
             ArayuzYardimci.IkonButon(Ikonlar.Yazdir, "Yazdır / PDF", () => grid.ShowRibbonPrintPreview()),
-            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile));
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yenile));
 
         Controls.Add(grid);
         Controls.Add(arac);

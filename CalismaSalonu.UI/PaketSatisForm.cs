@@ -74,6 +74,7 @@ public class PaketSatisForm : XtraForm
         btnSat.Click += (s, e) => Sat();
         btnIptal.DialogResult = DialogResult.Cancel;
         CancelButton = btnIptal;
+        AcceptButton = btnSat;   // Enter ile kaydet
     }
 
     private string MevcutAbonelikMetni()

@@ -40,13 +40,14 @@ public class DashboardForm : XtraForm, IYenilenebilirForm
 
         gridViewBitecek = new GridView(gridBitecek);
         gridBitecek.MainView = gridViewBitecek;
+        ListeGorunumu.Uygula(gridViewBitecek);
         gridViewBitecek.OptionsBehavior.Editable = false;
         gridViewBitecek.OptionsView.ShowGroupPanel = false;
         gridViewBitecek.OptionsView.ShowViewCaption = true;
         gridViewBitecek.ViewCaption = "Paketi 3 gün içinde bitecek üyeler";
         gridViewBitecek.OptionsSelection.EnableAppearanceFocusedCell = false;
 
-        var btnYenile = ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile);
+        var btnYenile = ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yenile);
         btnYenile.Margin = new Padding(0, 33, 12, 0);
         var btnAiYorum = ArayuzYardimci.AnaButon("Yapay zeka ile yorumla");
         btnAiYorum.ImageOptions.SvgImage = Ikonlar.Asistan;

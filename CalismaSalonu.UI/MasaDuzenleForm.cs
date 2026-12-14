@@ -36,6 +36,7 @@ public class MasaDuzenleForm : XtraForm
         btnKaydet.Click += (s, e) => Kaydet();
         btnIptal.DialogResult = DialogResult.Cancel;
         CancelButton = btnIptal;
+        AcceptButton = btnKaydet;   // Enter ile kaydet
     }
 
     private void Kaydet()

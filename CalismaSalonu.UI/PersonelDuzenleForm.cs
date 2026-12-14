@@ -66,6 +66,7 @@ public class PersonelDuzenleForm : XtraForm
         btnKaydet.Click += (s, e) => Kaydet();
         btnIptal.DialogResult = DialogResult.Cancel;
         CancelButton = btnIptal;
+        AcceptButton = btnKaydet;   // Enter ile kaydet
 
         if (_personel is not null)
             Doldur(_personel);

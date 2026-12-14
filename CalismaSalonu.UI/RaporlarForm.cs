@@ -41,7 +41,7 @@ public class RaporlarForm : XtraForm, IYenilenebilirForm
         arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
             ArayuzYardimci.IkonButon(Ikonlar.Yazdir, "Yazdır / PDF", () => AktifGrid.ShowRibbonPrintPreview()),
-            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile));
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yenile));
 
         Controls.Add(sekmeler);
         Controls.Add(arac);
@@ -55,6 +55,7 @@ public class RaporlarForm : XtraForm, IYenilenebilirForm
         var grid = new GridControl { Dock = DockStyle.Fill };
         var view = new GridView(grid);
         grid.MainView = view;
+        ListeGorunumu.Uygula(view);
         view.OptionsBehavior.Editable = false;
         view.OptionsView.ShowGroupPanel = false;
         view.OptionsView.ShowFooter = true;

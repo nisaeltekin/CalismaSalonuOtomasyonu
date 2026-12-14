@@ -56,6 +56,7 @@ public class OturumKapatForm : XtraForm
         btnCikis.Click += (s, e) => CikisYap();
         btnVazgec.DialogResult = DialogResult.Cancel;
         CancelButton = btnVazgec;
+        AcceptButton = btnCikis;   // Enter ile kaydet
     }
 
     private static LabelControl Bilgi(string metin) => new() { Text = metin };

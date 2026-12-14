@@ -20,9 +20,10 @@ public record RezervasyonSatiri(
     [property: DisplayName("Durum")] string Durum,
     [property: DisplayName("Not")] string? Not);
 
-public class RezervasyonlarForm : XtraForm, IYenilenebilirForm
+public class RezervasyonlarForm : XtraForm, IYenilenebilirForm, IYeniKayitEkrani
 {
     public void Yenile() => Yukle();
+    public void YeniKayit() => Yeni();
     private readonly RezervasyonService _rezervasyonService = new();
     private readonly GridControl grid = new() { Dock = DockStyle.Fill };
     private readonly GridView gridView;
@@ -36,6 +37,7 @@ public class RezervasyonlarForm : XtraForm, IYenilenebilirForm
 
         gridView = new GridView(grid);
         grid.MainView = gridView;
+        ListeGorunumu.Uygula(gridView);
         gridView.OptionsView.ShowGroupPanel = false;
         gridView.OptionsSelection.EnableAppearanceFocusedCell = false;
         gridView.OptionsFind.AlwaysVisible = true;
@@ -62,12 +64,12 @@ public class RezervasyonlarForm : XtraForm, IYenilenebilirForm
         var arac = new AracPaneli();
         arac.Sol.Controls.AddRange(new Control[]
         {
-            ArayuzYardimci.MetinliButon("Yeni Rezervasyon", Ikonlar.Yeni, Yeni, 160),
+            ArayuzYardimci.MetinliButon("Yeni Rezervasyon", Ikonlar.Yeni, Yeni, 160, "Yeni rezervasyon (Ctrl+N)"),
             Etiket("Tarih aralığı:"), dtBaslangic, Etiket("–"), dtBitis
         });
         arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
-            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yukle));
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yukle));
 
         Controls.Add(grid);
         Controls.Add(arac);

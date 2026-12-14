@@ -31,7 +31,7 @@ public class SalonPlaniForm : XtraForm, IYenilenebilirForm
         lkpSalon.Margin = new Padding(0, 2, 8, 0);
         lkpSalon.EditValueChanged += (s, e) => Ciz();
 
-        var btnYenile = ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Ciz);
+        var btnYenile = ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Ciz);
         btnYenile.Size = new Size(32, 28);
         btnYenile.Margin = new Padding(0, 1, 0, 0);
 

@@ -52,6 +52,7 @@ public class OturumAcForm : XtraForm
         btnGiris.Click += (s, e) => GirisYap();
         btnIptal.DialogResult = DialogResult.Cancel;
         CancelButton = btnIptal;
+        AcceptButton = btnGiris;   // Enter ile kaydet
     }
 
     private static string MasaBilgisi(Masa masa, Rezervasyon? rezervasyon)

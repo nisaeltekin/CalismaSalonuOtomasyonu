@@ -35,6 +35,7 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
 
         gridView = new GridView(grid);
         grid.MainView = gridView;
+        ListeGorunumu.Uygula(gridView);
         gridView.OptionsView.ShowGroupPanel = false;
         gridView.OptionsView.ShowFooter = true;                      // alt toplam satırı
         gridView.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -57,7 +58,7 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
         arac.Sol.Controls.Add(lblOzet);
         arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
-            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yukle));
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yukle));
 
         Controls.Add(grid);
         Controls.Add(arac);

@@ -40,9 +40,10 @@ public record UyeListeSatiri(
     [property: DisplayName("Paket Bitiş")] DateTime? PaketBitis,
     [property: DisplayName("Kayıt Tarihi")] DateTime KayitTarihi);
 
-public class UyelerForm : XtraForm, IYenilenebilirForm
+public class UyelerForm : XtraForm, IYenilenebilirForm, IYeniKayitEkrani
 {
     public void Yenile() => Yukle();
+    public void YeniKayit() => Yeni();
     private static readonly Font KalinFont = new("Segoe UI", 9.75f, FontStyle.Bold);
 
     private readonly UyeService _uyeService = new();
@@ -56,6 +57,7 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
 
         gridView = new GridView(grid);
         grid.MainView = gridView;
+        ListeGorunumu.Uygula(gridView);
         gridView.OptionsView.ShowGroupPanel = false;
         gridView.OptionsSelection.EnableAppearanceFocusedCell = false;
         gridView.OptionsFind.AlwaysVisible = true;
@@ -79,7 +81,7 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
         var arac = new AracPaneli();
         arac.Sol.Controls.AddRange(new Control[]
         {
-            ArayuzYardimci.MetinliButon("Yeni Üye", Ikonlar.Yeni, Yeni),
+            ArayuzYardimci.MetinliButon("Yeni Üye", Ikonlar.Yeni, Yeni, ipucu: "Yeni üye (Ctrl+N)"),
             Lejant("Saatlik", PaketRenkleri.Saatlik, solBosluk: 24),
             Lejant("Günlük", PaketRenkleri.Gunluk),
             Lejant("Haftalık", PaketRenkleri.Haftalik),
@@ -87,7 +89,7 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
         });
         arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
-            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yukle));
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yukle));
 
         Controls.Add(grid);   // önce Fill
         Controls.Add(arac);   // sonra Top
