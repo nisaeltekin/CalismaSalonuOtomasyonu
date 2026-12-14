@@ -48,6 +48,7 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
     private readonly UyeService _uyeService = new();
     private readonly GridControl grid = new() { Dock = DockStyle.Fill };
     private readonly GridView gridView;
+    private readonly SatirIslemSutunu islemSutunu;
 
     public UyelerForm()
     {
@@ -55,7 +56,6 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
 
         gridView = new GridView(grid);
         grid.MainView = gridView;
-        gridView.OptionsBehavior.Editable = false;
         gridView.OptionsView.ShowGroupPanel = false;
         gridView.OptionsSelection.EnableAppearanceFocusedCell = false;
         gridView.OptionsFind.AlwaysVisible = true;
@@ -63,42 +63,35 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
         gridView.OptionsFind.ShowFindButton = false;
         gridView.OptionsFind.ShowClearButton = false;
         gridView.OptionsFind.FindMode = FindMode.Always;
-        gridView.DoubleClick += (s, e) => Duzenle();
+        gridView.DoubleClick += (s, e) =>
+        {
+            if (gridView.GetFocusedRow() is UyeListeSatiri satir) Duzenle(satir);
+        };
         gridView.RowStyle += GridView_RowStyle;
         gridView.RowCellStyle += GridView_RowCellStyle;
 
-        var arac = new FlowLayoutPanel
+        // Her satırın solunda: düzenle, paket sat, sil
+        islemSutunu = new SatirIslemSutunu(gridView,
+            new SatirIslemi("Düzenle", Ikonlar.Duzenle, satir => Duzenle((UyeListeSatiri)satir)),
+            new SatirIslemi("Paket sat", Ikonlar.Paket, satir => PaketSat((UyeListeSatiri)satir)),
+            new SatirIslemi("Sil", Ikonlar.Sil, satir => Sil((UyeListeSatiri)satir)));
+
+        var arac = new AracPaneli();
+        arac.Sol.Controls.AddRange(new Control[]
         {
-            Dock = DockStyle.Top,
-            Height = 52,
-            Padding = new Padding(8, 8, 8, 0),
-            BackColor = Color.Transparent,
-            WrapContents = false
-        };
-        arac.Controls.AddRange(new Control[]
-        {
-            Buton("Yeni Üye", Yeni),
-            Buton("Düzenle", Duzenle),
-            Buton("Sil", Sil),
-            Buton("Paket Sat", PaketSat),
-            Buton("Yenile", Yukle),
-            Buton("Excel'e Aktar", ExcelAktar),
-            Lejant("Saatlik", PaketRenkleri.Saatlik, solBosluk: 32),
+            ArayuzYardimci.MetinliButon("Yeni Üye", Ikonlar.Yeni, Yeni),
+            Lejant("Saatlik", PaketRenkleri.Saatlik, solBosluk: 24),
             Lejant("Günlük", PaketRenkleri.Gunluk),
             Lejant("Haftalık", PaketRenkleri.Haftalik),
             Lejant("Aylık", PaketRenkleri.Aylik)
         });
+        arac.SagaEkle(
+            ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yukle));
 
         Controls.Add(grid);   // önce Fill
         Controls.Add(arac);   // sonra Top
         Load += (s, e) => Yukle();
-    }
-
-    private static SimpleButton Buton(string metin, Action islem)
-    {
-        var b = new SimpleButton { Text = metin, Size = new Size(120, 34), Margin = new Padding(0, 0, 8, 0) };
-        b.Click += (s, e) => islem();
-        return b;
     }
 
     private static LabelControl Lejant(string metin, Color renk, int solBosluk = 8)
@@ -124,6 +117,7 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
             grid.DataSource = _uyeService.ListeleAboneliklerle()
                 .Select(u => SatiraDonustur(u, simdi))
                 .ToList();
+            islemSutunu.Uygula();
             BicimleriAyarla();
         });
     }
@@ -182,14 +176,6 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
         }
     }
 
-    private UyeListeSatiri? Secili()
-    {
-        var satir = gridView.GetFocusedRow() as UyeListeSatiri;
-        if (satir is null)
-            Mesaj.Uyari("Lütfen listeden bir üye seçin.");
-        return satir;
-    }
-
     private void Yeni()
     {
         using var form = new UyeDuzenleForm();
@@ -197,9 +183,8 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
             Yukle();
     }
 
-    private void Duzenle()
+    private void Duzenle(UyeListeSatiri satir)
     {
-        if (Secili() is not { } satir) return;
         Mesaj.Dene(() =>
         {
             using var form = new UyeDuzenleForm(satir.Id);
@@ -208,18 +193,16 @@ public class UyelerForm : XtraForm, IYenilenebilirForm
         });
     }
 
-    private void Sil()
+    private void Sil(UyeListeSatiri satir)
     {
-        if (Secili() is not { } satir) return;
         if (!Mesaj.Onay($"{satir.AdSoyad} adlı üyeyi silmek istediğinize emin misiniz?")) return;
 
         if (Mesaj.Dene(() => _uyeService.Sil(satir.Id)))
             Yukle();
     }
 
-    private void PaketSat()
+    private void PaketSat(UyeListeSatiri satir)
     {
-        if (Secili() is not { } satir) return;
         Mesaj.Dene(() =>
         {
             using var form = new PaketSatisForm(satir.Id, satir.AdSoyad);

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using CalismaSalonu.Business;
+using DevExpress.Utils.Svg;
 using DevExpress.XtraGrid.Views.Grid;
 
 namespace CalismaSalonu.UI;
@@ -24,12 +25,20 @@ public class MasalarForm : ListeFormu<MasaSatiri>
 
     public MasalarForm() : base("Masalar", "Masa numarası, salon veya konum ile ara...")
     {
-        AracCubugu.Controls.Add(Buton("Kullanıma Aç", KullanimaAc, 130));
         GridView.RowStyle += GridView_RowStyle;
     }
 
     protected override bool YeniKayitDestekleniyor => false;
-    protected override string SilButonMetni => "Kullanım Dışı Bırak";
+    protected override string SilButonMetni => "Kullanım dışı bırak";
+    protected override SvgImage SilIkonu => Ikonlar.KullanimDisi;
+    protected override bool SilinebilirMi(MasaSatiri satir) => satir.Aktif;
+
+    protected override IEnumerable<SatirIslemi> EkSatirIslemleri() => new[]
+    {
+        new SatirIslemi("Kullanıma aç", Ikonlar.KullanimaAc,
+                        satir => KullanimaAc((MasaSatiri)satir),
+                        satir => !((MasaSatiri)satir).Aktif)
+    };
 
     protected override List<MasaSatiri> SatirlariGetir() =>
         _masaService.TumMasalar(sadeceAktifler: false)
@@ -54,14 +63,9 @@ public class MasalarForm : ListeFormu<MasaSatiri>
 
     protected override void KayitSil(int id) => _masaService.Sil(id);
 
-    private void KullanimaAc()
+    private void KullanimaAc(MasaSatiri satir)
     {
-        if (SeciliSatir() is not { } satir) return;
-        if (satir.Aktif)
-        {
-            Mesaj.Bilgi($"Masa {satir.No} zaten kullanımda.");
-            return;
-        }
+        if (!Mesaj.Onay($"Masa {satir.No} tekrar kullanıma açılsın mı?")) return;
         if (Mesaj.Dene(() => _masaService.KullanimaAc(satir.Id)))
             Yenile();
     }

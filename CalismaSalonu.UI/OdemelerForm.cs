@@ -55,37 +55,23 @@ public class OdemelerForm : XtraForm, IYenilenebilirForm
         lblOzet.Appearance.Font = new Font("Segoe UI Semibold", 9.5f);
         lblOzet.Margin = new Padding(16, 9, 0, 0);
 
-        var arac = new FlowLayoutPanel
+        var arac = new AracPaneli();
+        arac.Sol.Controls.AddRange(new Control[]
         {
-            Dock = DockStyle.Top,
-            Height = 52,
-            Padding = new Padding(8, 8, 8, 0),
-            BackColor = Color.Transparent,
-            WrapContents = false
-        };
-        arac.Controls.AddRange(new Control[]
-        {
-            Buton("Yenile", Yenile),
-            Buton("Excel'e Aktar", ExcelAktar),
-            Buton("Yazdır / PDF", () => grid.ShowRibbonPrintPreview()),
-            Etiket("Tarih aralığı:"), dtBaslangic, Etiket("–"), dtBitis,
-            lblOzet
+            Etiket("Tarih aralığı:"), dtBaslangic, Etiket("–"), dtBitis, lblOzet
         });
+        arac.SagaEkle(
+            ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
+            ArayuzYardimci.IkonButon(Ikonlar.Yazdir, "Yazdır / PDF", () => grid.ShowRibbonPrintPreview()),
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile));
 
         Controls.Add(grid);
         Controls.Add(arac);
         Load += (s, e) => Yenile();
     }
 
-    private static SimpleButton Buton(string metin, Action islem)
-    {
-        var b = new SimpleButton { Text = metin, Size = new Size(120, 34), Margin = new Padding(0, 0, 8, 0) };
-        b.Click += (s, e) => islem();
-        return b;
-    }
-
     private static LabelControl Etiket(string metin) =>
-        new() { Text = metin, Margin = new Padding(16, 9, 6, 0) };
+        new() { Text = metin, Margin = new Padding(8, 9, 6, 0) };
 
     public void Yenile()
     {

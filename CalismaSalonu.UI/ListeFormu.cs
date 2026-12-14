@@ -1,4 +1,5 @@
 ﻿using DevExpress.Utils;
+using DevExpress.Utils.Svg;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
@@ -14,14 +15,11 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
 {
     protected readonly GridControl Grid = new() { Dock = DockStyle.Fill };
     protected readonly GridView GridView;
-    protected readonly FlowLayoutPanel AracCubugu = new()
-    {
-        Dock = DockStyle.Top,
-        Height = 52,
-        Padding = new Padding(8, 8, 8, 0),
-        BackColor = Color.Transparent,
-        WrapContents = false
-    };
+    protected readonly AracPaneli Arac = new();
+    private readonly SatirIslemSutunu _islemSutunu;
+
+    /// <summary>Araç çubuğunun sol tarafı (alt sınıflar buraya buton ekleyebilir).</summary>
+    protected FlowLayoutPanel AracCubugu => Arac.Sol;
 
     protected ListeFormu(string baslik, string aramaIpucu)
     {
@@ -29,7 +27,6 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
 
         GridView = new GridView(Grid);
         Grid.MainView = GridView;
-        GridView.OptionsBehavior.Editable = false;
         GridView.OptionsView.ShowGroupPanel = false;
         GridView.OptionsSelection.EnableAppearanceFocusedCell = false;
         GridView.OptionsFind.AlwaysVisible = true;
@@ -37,17 +34,29 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
         GridView.OptionsFind.ShowFindButton = false;
         GridView.OptionsFind.ShowClearButton = false;
         GridView.OptionsFind.FindMode = FindMode.Always;
-        GridView.DoubleClick += (s, e) => DuzenleTikla();
+        GridView.DoubleClick += (s, e) =>
+        {
+            if (GridView.GetFocusedRow() is TSatir satir) DuzenleTikla(satir);
+        };
+
+        // Her satırın solunda: düzenle, (alt sınıfın ek işlemleri), sil
+        var islemler = new List<SatirIslemi>
+        {
+            new("Düzenle", Ikonlar.Duzenle, satir => DuzenleTikla((TSatir)satir))
+        };
+        islemler.AddRange(EkSatirIslemleri());
+        islemler.Add(new SatirIslemi(SilButonMetni, SilIkonu, satir => SilTikla((TSatir)satir),
+                                     satir => SilinebilirMi((TSatir)satir)));
+        _islemSutunu = new SatirIslemSutunu(GridView, islemler.ToArray());
 
         if (YeniKayitDestekleniyor)
-            AracCubugu.Controls.Add(Buton("Yeni", YeniTikla));
-        AracCubugu.Controls.Add(Buton("Düzenle", DuzenleTikla));
-        AracCubugu.Controls.Add(Buton(SilButonMetni, SilTikla, 150));
-        AracCubugu.Controls.Add(Buton("Yenile", Yenile));
-        AracCubugu.Controls.Add(Buton("Excel'e Aktar", ExcelAktar));
+            AracCubugu.Controls.Add(ArayuzYardimci.MetinliButon("Yeni", Ikonlar.Yeni, YeniTikla, 100));
+        Arac.SagaEkle(
+            ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yenile));
 
         Controls.Add(Grid);
-        Controls.Add(AracCubugu);
+        Controls.Add(Arac);
         Load += (s, e) => Yenile();
     }
 
@@ -63,7 +72,14 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
     protected virtual bool YeniKayitAc() => false;
 
     protected virtual bool YeniKayitDestekleniyor => true;
+
+    /// <summary>Sil ikonunun ipucu metni (örn. "Kullanım dışı bırak").</summary>
     protected virtual string SilButonMetni => "Sil";
+    protected virtual SvgImage SilIkonu => Ikonlar.Sil;
+    protected virtual bool SilinebilirMi(TSatir satir) => true;
+
+    /// <summary>Düzenle ile Sil arasına eklenecek satır işlemleri.</summary>
+    protected virtual IEnumerable<SatirIslemi> EkSatirIslemleri() => Enumerable.Empty<SatirIslemi>();
 
     protected virtual string SilmeSorusu(TSatir satir) =>
         $"\"{SatirAdi(satir)}\" kaydını silmek istediğinize emin misiniz?";
@@ -77,6 +93,7 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
         Mesaj.Dene(() =>
         {
             Grid.DataSource = SatirlariGetir();
+            _islemSutunu.Uygula();
             BicimleriAyarla();
             GridView.BestFitColumns();
         });
@@ -97,17 +114,15 @@ public abstract class ListeFormu<TSatir> : XtraForm, IYenilenebilirForm where TS
             Yenile();
     }
 
-    private void DuzenleTikla()
+    private void DuzenleTikla(TSatir satir)
     {
-        if (SeciliSatir() is not { } satir) return;
         bool kaydedildi = false;
         if (Mesaj.Dene(() => kaydedildi = DuzenlemeAc(SatirId(satir))) && kaydedildi)
             Yenile();
     }
 
-    private void SilTikla()
+    private void SilTikla(TSatir satir)
     {
-        if (SeciliSatir() is not { } satir) return;
         if (!Mesaj.Onay(SilmeSorusu(satir))) return;
         if (Mesaj.Dene(() => KayitSil(SatirId(satir))))
             Yenile();

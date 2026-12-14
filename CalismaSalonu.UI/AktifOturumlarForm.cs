@@ -25,6 +25,7 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
     private readonly OturumService _oturumService = new();
     private readonly GridControl grid = new() { Dock = DockStyle.Fill };
     private readonly GridView gridView;
+    private readonly SatirIslemSutunu islemSutunu;
     private readonly LabelControl lblOzet = new();
     private readonly System.Windows.Forms.Timer yenilemeTimer = new() { Interval = 30_000 };
 
@@ -34,7 +35,6 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
 
         gridView = new GridView(grid);
         grid.MainView = gridView;
-        gridView.OptionsBehavior.Editable = false;
         gridView.OptionsView.ShowGroupPanel = false;
         gridView.OptionsView.ShowFooter = true;                      // alt toplam satırı
         gridView.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -43,26 +43,21 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
         gridView.OptionsFind.ShowFindButton = false;
         gridView.OptionsFind.ShowClearButton = false;
         gridView.OptionsFind.FindMode = FindMode.Always;
-        gridView.DoubleClick += (s, e) => CikisYap();
+        gridView.DoubleClick += (s, e) =>
+        {
+            if (gridView.GetFocusedRow() is AktifOturumSatiri satir) CikisYap(satir);
+        };
+        islemSutunu = new SatirIslemSutunu(gridView,
+            new SatirIslemi("Çıkış yap", Ikonlar.Cikis, satir => CikisYap((AktifOturumSatiri)satir)));
 
         lblOzet.Appearance.Font = new Font("Segoe UI Semibold", 10f);
-        lblOzet.Margin = new Padding(24, 8, 0, 0);
+        lblOzet.Margin = new Padding(4, 8, 0, 0);
 
-        var arac = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Top,
-            Height = 52,
-            Padding = new Padding(8, 8, 8, 0),
-            BackColor = Color.Transparent,
-            WrapContents = false
-        };
-        arac.Controls.AddRange(new Control[]
-        {
-            Buton("Çıkış Yap", CikisYap),
-            Buton("Yenile", Yukle),
-            Buton("Excel'e Aktar", ExcelAktar),
-            lblOzet
-        });
+        var arac = new AracPaneli();
+        arac.Sol.Controls.Add(lblOzet);
+        arac.SagaEkle(
+            ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
+            ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile", Yukle));
 
         Controls.Add(grid);
         Controls.Add(arac);
@@ -71,13 +66,6 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
         yenilemeTimer.Tick += (s, e) => Yukle();
         yenilemeTimer.Start();
         FormClosed += (s, e) => yenilemeTimer.Dispose();
-    }
-
-    private static SimpleButton Buton(string metin, Action islem)
-    {
-        var b = new SimpleButton { Text = metin, Size = new Size(120, 34), Margin = new Padding(0, 0, 8, 0) };
-        b.Click += (s, e) => islem();
-        return b;
     }
 
     private static string SureMetni(TimeSpan sure) => $"{(int)sure.TotalHours} sa {sure.Minutes:00} dk";
@@ -99,6 +87,7 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
                 .ToList();
 
             grid.DataSource = liste;
+            islemSutunu.Uygula();
             BicimleriAyarla();
 
             lblOzet.Text = liste.Count == 0
@@ -126,14 +115,8 @@ public class AktifOturumlarForm : XtraForm, IYenilenebilirForm
         gridView.BestFitColumns();
     }
 
-    private void CikisYap()
+    private void CikisYap(AktifOturumSatiri satir)
     {
-        if (gridView.GetFocusedRow() is not AktifOturumSatiri satir)
-        {
-            Mesaj.Uyari("Lütfen listeden bir oturum seçin.");
-            return;
-        }
-
         yenilemeTimer.Stop();
         Mesaj.Dene(() =>
         {
