@@ -14,7 +14,9 @@
 ![EF Core](https://img.shields.io/badge/EF%20Core-10-512BD4)
 ![Ollama](https://img.shields.io/badge/Yapay%20zeka-Ollama%20%C2%B7%20yerel-000000?logo=ollama&logoColor=white)
 
-[**⬇ Kurulum dosyasını indir**](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases/latest) &nbsp;·&nbsp; [**📄 Proje raporu**](docs/Odak_Final_Raporu.pdf) &nbsp;·&nbsp; [**🖼 Ekran görüntüleri**](#-ekran-görüntüleri)
+[![İndir: Kurulum dosyası](https://img.shields.io/badge/%C4%B0ND%C4%B0R-KURULUM%20DOSYASI-2EA44F?style=for-the-badge&logo=windows&logoColor=white&labelColor=555555)](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases/latest)
+[![Rapor: Proje raporu](https://img.shields.io/badge/RAPOR-PROJE%20RAPORU%20%28PDF%29-2F6DB5?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=555555)](docs/Odak_Final_Raporu.pdf)
+[![Görseller: Ekran görüntüleri](https://img.shields.io/badge/G%C3%96RSELLER-EKRAN%20G%C3%96R%C3%9CNT%C3%9CLER%C4%B0-8250DF?style=for-the-badge&labelColor=555555)](#-ekran-görüntüleri)
 
 </div>
 
