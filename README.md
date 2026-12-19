@@ -1,61 +1,98 @@
-# Odak · Çalışma Salonu Otomasyonu
+<div align="center">
 
-Bir çalışma salonunun günlük işleyişini yöneten masaüstü uygulaması: üyeler, paket satışı, iki salonda 250 masalık görsel kat planı, masaya giriş/çıkış, rezervasyonlar, ödemeler, raporlar ve yerel çalışan bir yapay zeka asistanı.
+<img src="docs/logo.svg" width="96" alt="Odak logosu">
 
-Nesne Tabanlı Programlama dersi dönem projesi olarak C#, Windows Forms ve DevExpress ile geliştirilmiştir.
+# Odak
 
-![Salon planı](docs/ekran/salon-plani.png)
+**Çalışma salonunuzu tek ekrandan yönetin.**<br>
+250 masa, 2 salon, görsel kat planı ve bilgisayarınızda çalışan bir yapay zeka asistanı.
 
-## Özellikler
+![C#](https://img.shields.io/badge/C%23-14-512BD4?logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![DevExpress](https://img.shields.io/badge/DevExpress-WinForms%2026.1-FF7200)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-LocalDB-CC2927?logo=microsoftsqlserver&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF%20Core-10-512BD4)
+![Ollama](https://img.shields.io/badge/Yapay%20zeka-Ollama%20%C2%B7%20yerel-000000?logo=ollama&logoColor=white)
 
-**Salon**
-- İki salon (Sessiz Salon 150 masa, Grup Çalışma Salonu 100 masa) için ölçeklenen, görsel kat planı
-- Masaların anlık durumu renklerle: boş, dolu, 1 saat içinde rezerve, gün içinde rezervasyonu var
-- Masaya tıklayarak giriş, çıkış ve rezervasyon
-- Aktif oturumlar listesi, tahmini ücret ve toplam
+[**⬇ Kurulum dosyasını indir**](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases/latest) &nbsp;·&nbsp; [**📄 Proje raporu**](docs/Odak_Final_Raporu.pdf) &nbsp;·&nbsp; [**🖼 Ekran görüntüleri**](#-ekran-görüntüleri)
 
-**Üyeler ve paketler**
-- Üye kaydı, düzenleme, arama ve Excel'e aktarma
-- Saatlik paket (çıkışta süreye göre ücret) ve süreli paketler (günlük, haftalık, aylık)
-- Süreli paket üyenin masaya ilk oturduğu anda başlar; masa paket bitene kadar üyeye ayrılır ve süre dolunca otomatik boşalır
-- Paket değiştirme veya uzatma; üye o an salondaysa oturumu yeni pakete otomatik aktarılır
-- Paket türüne göre renklendirilmiş liste, bitişi yaklaşan paketlerin vurgulanması
+</div>
 
-**Rezervasyonlar**
-- Tek günlük veya çok günlük (31 güne kadar) rezervasyon
-- Çakışma kontrolleri (masa, üye, paketli üyeye ayrılmış masa)
-- Geldi (masaya oturtur), gelmedi ve iptal işlemleri
+<br>
 
-**Raporlar**
-- Ödemeler listesi (gruplanabilir), günlük gelir, ödeme yöntemleri, paket ve kullanım gelirleri
-- Excel'e aktarma, yazdırma ve PDF
-- Dashboard: doluluk, gelir, aktif abone, bekleyen rezervasyon kutuları, gelir ve yoğunluk grafikleri
+![Odak ana ekranı ve salon planı](docs/ekran/salon-plani.png)
 
-**Yapay zeka (Ollama, yerel model)**
-- Salonun güncel verisine dayanarak sorulara cevap veren asistan
-- Doğal dille işlem: "Ayşe Kaya için yarın 14-18 arası sessiz salonda cam kenarı bir masa ayır" → yapay zeka isteği anlar, uygun masayı program seçer, görevli onaylayınca işlem iş kurallarıyla yapılır
-- Paket danışmanı: üyenin son 30 günlük kullanımını her paketle fiyatlar, yapay zeka en avantajlı paketi açıklar
-- Dashboard verilerinin yapay zeka ile yorumlanması
+## ✨ Neden Odak?
 
-**Yönetim**
-- Paket, personel, salon ve masa yönetimi (yalnızca yönetici)
-- Rol tabanlı yetki (yönetici / görevli), SHA-256 ile saklanan şifreler
-- Sunum ve test için tek tuşla 30 günlük örnek veri oluşturma ve silme
+Çalışma salonlarında hangi masanın boş olduğu, kimin paketinin ne zaman bittiği ve bugün ne kadar gelir elde edildiği çoğu zaman kâğıtta ya da dağınık tablolarda takip edilir. Odak bunların hepsini tek bir uygulamada toplar:
 
-## Kullanılan teknolojiler
-
-| Alan | Teknoloji |
+| | |
 |---|---|
-| Dil ve platform | C#, .NET 10, Windows Forms |
-| Arayüz | DevExpress WinForms 26.1 (Ribbon, Grid, LayoutControl, Charts, DocumentManager) |
-| Veritabanı | SQL Server LocalDB |
-| Veri erişimi | Entity Framework Core 10 (Code First, migration) |
-| Yapay zeka | Ollama, `gemma4:e4b` modeli (bilgisayarda yerel çalışır, internet gerekmez) |
-| Sürüm kontrolü | Git, GitHub |
+| 🗺️ **Görsel kat planı** | İki salondaki 250 masa gerçek yerleşimiyle çizilir. Boş, dolu ve rezerve masalar renklerle anında görünür, masaya tıklayarak giriş ya da rezervasyon yapılır. |
+| ⏱️ **Akıllı paketler** | Saatlik pakette ücret çıkışta otomatik hesaplanır. Günlük, haftalık ve aylık paketler üye masaya ilk oturduğunda başlar, masa paket bitene kadar üyeye ayrılır. |
+| 📅 **Hatasız rezervasyon** | Tek veya çok günlü rezervasyon. Çakışan kayıtlar iş kurallarıyla engellenir, "geldi" diyince üye doğrudan masasına oturur. |
+| 📊 **Anlık raporlar** | Dashboard, gelir ve yoğunluk grafikleri, ödeme raporları. Tek tıkla PDF ve Excel çıktısı. |
+| 🤖 **Yerel yapay zeka** | Salonun güncel verisiyle soruları cevaplar, doğal dille yazılan işlemleri görevli onayıyla yapar. Veriler bilgisayardan dışarı çıkmaz, API anahtarı gerekmez. |
+| 🔐 **Güvenli kullanım** | Yönetici ve görevli rolleri, SHA-256 ile saklanan şifreler, silinmeyen geçmiş kayıtlar. |
 
-## Mimari
+## 🤖 Yapay zeka asistanı
 
-Proje dört katmandan oluşur; her katman yalnızca altındakini tanır.
+> **Görevli:** Ömer Yıldırım için yarın 14-18 arası sessiz salonda cam kenarı bir masa ayır
+>
+> **Asistan:** İsteği anladım. Sağdaki işlem kartını kontrol edip onaylayın.
+
+Yapay zeka yalnızca cümleyi anlar. **Uygun masayı program seçer**, işlem görevli onayladıktan sonra tüm iş kurallarından geçerek yapılır. Böylece model yanılsa bile hatalı bir kayıt oluşmaz.
+
+![Asistan ile doğal dilde işlem](docs/ekran/asistan-islem.png)
+
+Asistan ayrıca salonla ilgili soruları cevaplar ("Şu an salonda kaç kişi var?"), **paket danışmanı** ile üyenin son 30 günlük kullanımına en uygun paketi bulur ve Dashboard verilerini yorumlar. Model [Ollama](https://ollama.com) üzerinde yerel çalışan `gemma4:e4b`'dir.
+
+## 🚀 Hızlı başlangıç
+
+1. [Releases](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases/latest) bölümünden **`Odak_Kurulum_1.0.0.exe`** dosyasını indirip çalıştırın.
+2. Programı açın. Veritabanı ilk açılışta kendiliğinden oluşturulur.
+3. Kullanıcı adı **`admin`**, şifre **`admin123`** ile giriş yapın. Yönetim → **Örnek Veri Oluştur** ile 30 günlük deneme verisi ekleyebilirsiniz.
+
+> Bilgisayarda **SQL Server Express LocalDB** bulunmalıdır (Visual Studio ile birlikte gelir). Yapay zeka özellikleri için ayrıca Ollama kurulup `ollama pull gemma4:e4b` çalıştırılmalıdır.
+
+<details>
+<summary><b>Kaynak koddan çalıştırma</b></summary>
+
+<br>
+
+**Gereksinimler:** Windows 10/11, Visual Studio 2026 (".NET masaüstü geliştirme"), .NET 10 SDK, SQL Server LocalDB, DevExpress WinForms 26.1 (lisans veya deneme sürümü)
+
+1. Depoyu klonlayın:
+   ```
+   git clone https://github.com/nisaeltekin/CalismaSalonuOtomasyonu.git
+   cd CalismaSalonuOtomasyonu
+   ```
+2. `CalismaSalonu.UI` klasöründeki `appsettings.example.json` dosyasını kopyalayıp adını `appsettings.json` yapın. Bağlantı dizesi ve Ollama ayarları bu dosyadadır; dosya `.gitignore` ile repoya yüklenmez.
+3. `CalismaSalonuOtomasyonu.slnx` çözümünü Visual Studio ile açıp `CalismaSalonu.UI` projesini çalıştırın. Veritabanı ilk açılışta oluşturulur. İsterseniz elle de oluşturabilirsiniz:
+   ```
+   dotnet tool install --global dotnet-ef
+   dotnet ef database update --project CalismaSalonu.DataAccess --startup-project CalismaSalonu.UI
+   ```
+4. Kurulum dosyasını yeniden üretmek için Inno Setup 6 kurulu olmalıdır: `kurulum\olustur.bat`
+
+</details>
+
+## 🖼 Ekran görüntüleri
+
+| | |
+|---|---|
+| ![Giriş](docs/ekran/giris.png) | ![Dashboard](docs/ekran/dashboard.png) |
+| **Giriş ekranı** | **Dashboard** |
+| ![Üyeler](docs/ekran/uyeler.png) | ![Rezervasyonlar](docs/ekran/rezervasyonlar.png) |
+| **Üyeler** (paket türüne göre renkli) | **Rezervasyonlar** |
+| ![Asistan](docs/ekran/asistan.png) | ![Raporlar](docs/ekran/raporlar.png) |
+| **Salon asistanı** | **Raporlar** (PDF ve Excel çıktısı) |
+
+Tüm ekranlar ve açıklamaları [proje raporunda](docs/Odak_Final_Raporu.pdf) yer almaktadır. Örnek PDF çıktıları: [docs/ciktilar](docs/ciktilar)
+
+## 🧱 Mimari
+
+Proje dört katmandan oluşur; her katman yalnızca altındakini tanır. Arayüz veritabanına hiç dokunmaz, her işlem iş katmanındaki servislerden geçer.
 
 ```mermaid
 flowchart LR
@@ -75,7 +112,7 @@ flowchart LR
 | Business | Servisler (`UyeService`, `OturumService`, `RezervasyonService` ...), özel istisnalar, yapay zeka servisleri |
 | UI | Ribbon ana form, listeler, düzenleme pencereleri, salon planı çizimi |
 
-## Nesne tabanlı programlama kullanımı
+## 🧩 Nesne tabanlı programlama
 
 | Kavram | Projedeki karşılığı |
 |---|---|
@@ -89,7 +126,7 @@ flowchart LR
 | İstisna yönetimi | `IsKuraliException` ve alt sınıfları (`MasaDoluException`, `RezervasyonCakismaException`, `GecerliAbonelikYokException`, `YetkisizIslemException`); arayüzde tek noktadan `Mesaj.Dene()` |
 | Bağımlılıkların gevşek tutulması | Asistan sınıfları `IYapayZekaServisi` arayüzünü alır; Ollama yerine başka bir sağlayıcı takılabilir |
 
-## Veritabanı
+## 🗄️ Veritabanı
 
 ```mermaid
 erDiagram
@@ -112,64 +149,26 @@ erDiagram
 - Kayıtlar fiziksel olarak silinmez, `Aktif` alanıyla pasife alınır (soft delete)
 - İlişkilerde silme kısıtlıdır (Restrict); TC kimlik no, kullanıcı adı ve salon içindeki masa numarası benzersizdir
 
-## Kurulum
+- Paket türleri tek tabloda tutulur (TPH, `PaketTuru` ayırt edici sütunu)
+- Kayıtlar fiziksel olarak silinmez, `Aktif` alanıyla pasife alınır (soft delete)
+- İlişkilerde silme kısıtlıdır (Restrict); TC kimlik no, kullanıcı adı ve salon içindeki masa numarası benzersizdir
 
-### Kurulum dosyası ile (önerilen)
+## 🛠 Kullanılan teknolojiler
 
-1. [Releases](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases) bölümünden `Odak_Kurulum_1.0.0.exe` dosyasını indirip çalıştırın.
-2. Kurulum yardımcısındaki adımları izleyin. Kurulum .NET çalışma ortamını içerir; bilgisayarda yalnızca **SQL Server Express LocalDB** bulunmalıdır (kurulum programı bulamazsa uyarır).
-3. Program ilk açılışta veritabanını kendisi oluşturur.
-
-Kurulum dosyası Inno Setup 6 ile `kurulum\olustur.bat` çalıştırılarak yeniden üretilebilir (betik: `kurulum/Odak.iss`).
-
-### Kaynak koddan
-
-**Gereksinimler**
-- Windows 10 veya 11
-- Visual Studio 2026 (".NET masaüstü geliştirme" iş yükü) ve .NET 10 SDK
-- SQL Server LocalDB (Visual Studio ile birlikte kurulur)
-- DevExpress WinForms 26.1 (lisans veya deneme sürümü)
-- Yapay zeka özellikleri için [Ollama](https://ollama.com) ve `gemma4:e4b` modeli
-
-**Adımlar**
-
-1. Depoyu klonlayın:
-   ```
-   git clone https://github.com/nisaeltekin/CalismaSalonuOtomasyonu.git
-   cd CalismaSalonuOtomasyonu
-   ```
-2. `CalismaSalonu.UI` klasöründeki `appsettings.example.json` dosyasını kopyalayıp adını `appsettings.json` yapın. Bağlantı dizesi ve Ollama ayarları bu dosyadadır; dosya `.gitignore` ile repoya yüklenmez.
-3. Veritabanı ilk açılışta otomatik olarak oluşturulur. İsterseniz elle de oluşturabilirsiniz:
-   ```
-   dotnet tool install --global dotnet-ef
-   dotnet ef database update --project CalismaSalonu.DataAccess --startup-project CalismaSalonu.UI
-   ```
-4. Yapay zeka için modeli indirin (isteğe bağlı):
-   ```
-   ollama pull gemma4:e4b
-   ```
-5. `CalismaSalonuOtomasyonu.slnx` çözümünü Visual Studio ile açıp `CalismaSalonu.UI` projesini çalıştırın.
-
-**Varsayılan giriş:** kullanıcı adı `admin`, şifre `admin123`
-
-Sunum için Yönetim → **Örnek Veri Oluştur** ile son 30 güne ait örnek üye, oturum, ödeme ve rezervasyonlar eklenebilir; **Örnek Veriyi Sil** yalnızca bu kayıtları kaldırır.
-
-## Proje raporu
-
-Proje raporu: [Odak_Final_Raporu.pdf](docs/Odak_Final_Raporu.pdf) · [Word](docs/Odak_Final_Raporu.docx) · [Küçük boyutlu PDF](docs/Odak_Final_Raporu_Kucuk.pdf) (GitHub önizlemesi büyük dosyayı göstermezse)
-
-## Ekran görüntüleri
-
-| | |
+| Alan | Teknoloji |
 |---|---|
-| ![Giriş](docs/ekran/giris.png) | ![Üyeler](docs/ekran/uyeler.png) |
-| Giriş ekranı | Üyeler |
-| ![Rezervasyonlar](docs/ekran/rezervasyonlar.png) | ![Dashboard](docs/ekran/dashboard.png) |
-| Rezervasyonlar | Dashboard |
-| ![Asistan](docs/ekran/asistan.png) | ![Raporlar](docs/ekran/raporlar.png) |
-| Salon asistanı | Raporlar |
+| Dil ve platform | C#, .NET 10, Windows Forms |
+| Arayüz | DevExpress WinForms 26.1 (Ribbon, Grid, LayoutControl, Charts, DocumentManager) |
+| Veritabanı | SQL Server LocalDB |
+| Veri erişimi | Entity Framework Core 10 (Code First, migration) |
+| Yapay zeka | Ollama, `gemma4:e4b` modeli (bilgisayarda yerel çalışır, internet gerekmez) |
+| Kurulum | Inno Setup 6 |
+| Sürüm kontrolü | Git, GitHub |
 
-## Klavye kısayolları
+<details>
+<summary><b>Klavye kısayolları ve proje yapısı</b></summary>
+
+<br>
 
 | Kısayol | İşlev |
 |---|---|
@@ -177,8 +176,6 @@ Proje raporu: [Odak_Final_Raporu.pdf](docs/Odak_Final_Raporu.pdf) · [Word](docs
 | Ctrl+N | Açık ekranda yeni kayıt |
 | Enter | Pencerede kaydeder |
 | Esc | Pencereyi kapatır |
-
-## Proje yapısı
 
 ```
 CalismaSalonuOtomasyonu/
@@ -188,11 +185,22 @@ CalismaSalonuOtomasyonu/
 ├── CalismaSalonu.UI/           DevExpress arayüzü
 ├── kurulum/                    kurulum dosyası betiği (Inno Setup)
 └── docs/
-    ├── Odak_Final_Raporu.pdf   proje raporu (ayrıca .docx)
+    ├── Odak_Final_Raporu.pdf   proje raporu (ayrıca .docx ve küçük boyutlu PDF)
     ├── ciktilar/               örnek PDF çıktıları
     └── ekran/                  ekran görüntüleri
 ```
 
-## Geliştiren
+</details>
 
-Nisanur Eltekin · Nesne Tabanlı Programlama dönem projesi, 2026
+## 📄 Proje raporu
+
+[Odak_Final_Raporu.pdf](docs/Odak_Final_Raporu.pdf) · [Word](docs/Odak_Final_Raporu.docx) · [Küçük boyutlu PDF](docs/Odak_Final_Raporu_Kucuk.pdf) (GitHub önizlemesi büyük dosyayı göstermezse)
+
+---
+
+<div align="center">
+
+**Nisanur Eltekin** · Fırat Üniversitesi Teknoloji Fakültesi, Yazılım Mühendisliği<br>
+YMH219 Nesne Tabanlı Programlama dönem projesi · 2026
+
+</div>
