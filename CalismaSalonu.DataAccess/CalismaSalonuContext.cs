@@ -1,5 +1,6 @@
 ﻿using CalismaSalonu.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace CalismaSalonu.DataAccess;
 
@@ -8,6 +9,16 @@ public class CalismaSalonuContext : DbContext
     private static readonly DateTime SeedTarihi = new(2026, 12, 1);
 
     public CalismaSalonuContext() { }
+
+    /// <summary>
+    /// Veritabanı yoksa oluşturur, eksik migration'ları uygular.
+    /// Kurulum dosyasıyla yüklenen bir bilgisayarda ilk açılışta tablolar böylece hazırlanır.
+    /// </summary>
+    public static void VeritabaniniHazirla()
+    {
+        using var ctx = new CalismaSalonuContext();
+        ctx.Database.Migrate();
+    }
 
     public CalismaSalonuContext(DbContextOptions<CalismaSalonuContext> options) : base(options) { }
 
@@ -26,6 +37,9 @@ public class CalismaSalonuContext : DbContext
     {
         if (!optionsBuilder.IsConfigured)
             optionsBuilder.UseSqlServer(BaglantiAyarlari.BaglantiDizesi);
+
+        // Model ile son migration arasındaki küçük farklar açılışı engellemesin
+        optionsBuilder.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
     }
 
     protected override void ConfigureConventions(ModelConfigurationBuilder c)

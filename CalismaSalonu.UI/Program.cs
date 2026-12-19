@@ -22,7 +22,11 @@ internal static class Program
         // Açılış ekranı: bu sırada veritabanı bağlantısı hazırlanır
         try
         {
-            AcilisEkrani.Calistir("Veritabanına bağlanılıyor...", () => new SalonService().Listele());
+            AcilisEkrani.Calistir("Veritabanı hazırlanıyor...", () =>
+            {
+                SalonService.VeritabaniniHazirla();   // ilk kurulumda veritabanını oluşturur
+                new SalonService().Listele();
+            });
         }
         catch (Exception ex)
         {

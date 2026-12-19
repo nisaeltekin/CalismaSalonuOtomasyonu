@@ -14,6 +14,9 @@ public class SalonService : BaseService<Salon>
 
     public SalonService() : base(new GenericRepository<Salon>()) { }
 
+    /// <summary>Program açılırken veritabanını hazırlar (yoksa oluşturur).</summary>
+    public static void VeritabaniniHazirla() => CalismaSalonuContext.VeritabaniniHazirla();
+
     public override void Ekle(Salon salon)
     {
         AktifKullanici.YoneticiKontrol();

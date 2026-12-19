@@ -63,7 +63,8 @@ public class OdemelerForm : XtraForm, IYenilenebilirForm
         });
         arac.SagaEkle(
             ArayuzYardimci.IkonButon(Ikonlar.Excel, "Excel'e aktar", ExcelAktar),
-            ArayuzYardimci.IkonButon(Ikonlar.Yazdir, "Yazdır / PDF", () => grid.ShowRibbonPrintPreview()),
+            ArayuzYardimci.IkonButon(Ikonlar.Pdf, "PDF'e aktar", () => ArayuzYardimci.PdfAktar(grid, "Odemeler", this)),
+            ArayuzYardimci.IkonButon(Ikonlar.Yazdir, "Yazdır (önizleme)", () => grid.ShowRibbonPrintPreview()),
             ArayuzYardimci.IkonButon(Ikonlar.Yenile, "Yenile (F5)", Yenile));
 
         Controls.Add(grid);

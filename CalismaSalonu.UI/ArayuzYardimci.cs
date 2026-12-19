@@ -7,6 +7,24 @@ namespace CalismaSalonu.UI;
 /// <summary>Diyalog pencerelerinde tekrar eden ayarlar tek yerde.</summary>
 public static class ArayuzYardimci
 {
+    /// <summary>Listeyi PDF dosyasına aktarır ve isterse dosyayı açar.</summary>
+    public static void PdfAktar(DevExpress.XtraGrid.GridControl grid, string dosyaAdi, IWin32Window? sahip = null)
+    {
+        using var dialog = new SaveFileDialog
+        {
+            Filter = "PDF Dosyası (*.pdf)|*.pdf",
+            FileName = $"{dosyaAdi}_{DateTime.Now:yyyyMMdd}.pdf"
+        };
+        if (dialog.ShowDialog(sahip) != DialogResult.OK) return;
+
+        if (Mesaj.Dene(() => grid.ExportToPdf(dialog.FileName))
+            && Mesaj.Onay("PDF dosyası oluşturuldu. Şimdi açmak ister misiniz?"))
+        {
+            Mesaj.Dene(() => System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo(dialog.FileName) { UseShellExecute = true }));
+        }
+    }
+
     public static void DialogAyarla(Form form, string baslik, int genislik, int yukseklik)
     {
         form.Text = baslik;

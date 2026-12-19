@@ -483,3 +483,7 @@ $RECYCLE.BIN/
 
 # Gizli ayarlar (baglanti dizesi) repoya yuklenmez
 **/appsettings.json
+
+# Kurulum dosyasi ciktilari (setup .exe GitHub Releases ile paylasilir)
+kurulum/yayin/
+kurulum/cikti/

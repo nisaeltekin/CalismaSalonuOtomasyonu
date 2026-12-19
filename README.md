@@ -114,6 +114,16 @@ erDiagram
 
 ## Kurulum
 
+### Kurulum dosyası ile (önerilen)
+
+1. [Releases](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases) bölümünden `Odak_Kurulum_1.0.0.exe` dosyasını indirip çalıştırın.
+2. Kurulum yardımcısındaki adımları izleyin. Kurulum .NET çalışma ortamını içerir; bilgisayarda yalnızca **SQL Server Express LocalDB** bulunmalıdır (kurulum programı bulamazsa uyarır).
+3. Program ilk açılışta veritabanını kendisi oluşturur.
+
+Kurulum dosyası Inno Setup 6 ile `kurulum\olustur.bat` çalıştırılarak yeniden üretilebilir (betik: `kurulum/Odak.iss`).
+
+### Kaynak koddan
+
 **Gereksinimler**
 - Windows 10 veya 11
 - Visual Studio 2026 (".NET masaüstü geliştirme" iş yükü) ve .NET 10 SDK
@@ -129,7 +139,7 @@ erDiagram
    cd CalismaSalonuOtomasyonu
    ```
 2. `CalismaSalonu.UI` klasöründeki `appsettings.example.json` dosyasını kopyalayıp adını `appsettings.json` yapın. Bağlantı dizesi ve Ollama ayarları bu dosyadadır; dosya `.gitignore` ile repoya yüklenmez.
-3. Veritabanını oluşturun:
+3. Veritabanı ilk açılışta otomatik olarak oluşturulur. İsterseniz elle de oluşturabilirsiniz:
    ```
    dotnet tool install --global dotnet-ef
    dotnet ef database update --project CalismaSalonu.DataAccess --startup-project CalismaSalonu.UI
@@ -143,6 +153,10 @@ erDiagram
 **Varsayılan giriş:** kullanıcı adı `admin`, şifre `admin123`
 
 Sunum için Yönetim → **Örnek Veri Oluştur** ile son 30 güne ait örnek üye, oturum, ödeme ve rezervasyonlar eklenebilir; **Örnek Veriyi Sil** yalnızca bu kayıtları kaldırır.
+
+## Proje raporu
+
+Proje raporu: [docs/Odak_Final_Raporu.pdf](docs/Odak_Final_Raporu.pdf) ([Word](docs/Odak_Final_Raporu.docx))
 
 ## Ekran görüntüleri
 
@@ -172,7 +186,11 @@ CalismaSalonuOtomasyonu/
 ├── CalismaSalonu.DataAccess/   DbContext, repository'ler, migration'lar
 ├── CalismaSalonu.Business/     servisler, iş kuralları, yapay zeka
 ├── CalismaSalonu.UI/           DevExpress arayüzü
-└── docs/ekran/                 ekran görüntüleri
+├── kurulum/                    kurulum dosyası betiği (Inno Setup)
+└── docs/
+    ├── Odak_Final_Raporu.pdf   proje raporu (ayrıca .docx)
+    ├── ciktilar/               örnek PDF çıktıları
+    └── ekran/                  ekran görüntüleri
 ```
 
 ## Geliştiren
