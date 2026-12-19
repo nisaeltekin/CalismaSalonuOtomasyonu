@@ -156,7 +156,7 @@ Sunum için Yönetim → **Örnek Veri Oluştur** ile son 30 güne ait örnek ü
 
 ## Proje raporu
 
-Proje raporu: [docs/Odak_Final_Raporu.pdf](docs/Odak_Final_Raporu.pdf) ([Word](docs/Odak_Final_Raporu.docx))
+Proje raporu: [Odak_Final_Raporu.pdf](docs/Odak_Final_Raporu.pdf) · [Word](docs/Odak_Final_Raporu.docx) · [Küçük boyutlu PDF](docs/Odak_Final_Raporu_Kucuk.pdf) (GitHub önizlemesi büyük dosyayı göstermezse)
 
 ## Ekran görüntüleri
 
