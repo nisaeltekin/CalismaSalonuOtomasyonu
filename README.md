@@ -7,16 +7,25 @@
 **Çalışma salonunuzu tek ekrandan yönetin.**<br>
 250 masa, 2 salon, görsel kat planı ve bilgisayarınızda çalışan bir yapay zeka asistanı.
 
-![C#](https://img.shields.io/badge/C%23-14-512BD4?logo=dotnet&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
-![DevExpress](https://img.shields.io/badge/DevExpress-WinForms%2026.1-FF7200)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-LocalDB-CC2927?logo=microsoftsqlserver&logoColor=white)
-![EF Core](https://img.shields.io/badge/EF%20Core-10-512BD4)
-![Ollama](https://img.shields.io/badge/Yapay%20zeka-Ollama%20%C2%B7%20yerel-000000?logo=ollama&logoColor=white)
-
-[![İndir: Kurulum dosyası](https://img.shields.io/badge/%C4%B0ND%C4%B0R-KURULUM%20DOSYASI-2EA44F?style=for-the-badge&logo=windows&logoColor=white&labelColor=555555)](https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases/latest)
-[![Rapor: Proje raporu](https://img.shields.io/badge/RAPOR-PROJE%20RAPORU%20%28PDF%29-2F6DB5?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=555555)](docs/Odak_Final_Raporu.pdf)
-[![Görseller: Ekran görüntüleri](https://img.shields.io/badge/G%C3%96RSELLER-EKRAN%20G%C3%96R%C3%9CNT%C3%9CLER%C4%B0-8250DF?style=for-the-badge&labelColor=555555)](#-ekran-görüntüleri)
+<table>
+<tr>
+<td align="center" width="290">
+<a href="https://github.com/nisaeltekin/CalismaSalonuOtomasyonu/releases/latest"><img src="https://img.shields.io/badge/%C4%B0ND%C4%B0R-KURULUM%20DOSYASI-2EA44F?style=for-the-badge&logo=windows&logoColor=white&labelColor=555555" alt="Kurulum dosyasını indir"></a><br>
+<b>Programı bilgisayarına kur</b><br>
+<sub>Windows için tek dosyalık kurulum (Odak_Kurulum_1.0.0.exe)</sub>
+</td>
+<td align="center" width="290">
+<a href="docs/Odak_Final_Raporu.pdf"><img src="https://img.shields.io/badge/RAPOR-PROJE%20RAPORU-2F6DB5?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=555555" alt="Proje raporunu oku"></a><br>
+<b>Final raporunu oku</b><br>
+<sub>Analiz, UML diyagramları, tüm formlar ve kurulum (PDF)</sub>
+</td>
+<td align="center" width="290">
+<a href="#-ekran-görüntüleri"><img src="https://img.shields.io/badge/G%C3%96RSELLER-EKRAN%20G%C3%96R%C3%9CNT%C3%9CLER%C4%B0-8250DF?style=for-the-badge&labelColor=555555" alt="Ekran görüntülerine git"></a><br>
+<b>Uygulamayı yakından gör</b><br>
+<sub>Salon planı, Dashboard, üyeler, asistan ve daha fazlası</sub>
+</td>
+</tr>
+</table>
 
 </div>
 
@@ -156,6 +165,13 @@ erDiagram
 - İlişkilerde silme kısıtlıdır (Restrict); TC kimlik no, kullanıcı adı ve salon içindeki masa numarası benzersizdir
 
 ## 🛠 Kullanılan teknolojiler
+
+![C#](https://img.shields.io/badge/C%23-14-512BD4?logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![DevExpress](https://img.shields.io/badge/DevExpress-WinForms%2026.1-FF7200)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-LocalDB-CC2927?logo=microsoftsqlserver&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF%20Core-10-512BD4)
+![Ollama](https://img.shields.io/badge/Yapay%20zeka-Ollama%20%C2%B7%20yerel-000000?logo=ollama&logoColor=white)
 
 | Alan | Teknoloji |
 |---|---|
